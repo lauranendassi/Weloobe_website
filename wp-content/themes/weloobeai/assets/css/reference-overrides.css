@@ -1,0 +1,723 @@
+:root {
+	--font-satoshi: satoshi, ui-sans-serif, system-ui, sans-serif;
+	--font-quattro: "Quattrocento Sans", ui-sans-serif, system-ui, sans-serif;
+	--font-display: var(--font-satoshi);
+	--font-sans: var(--font-quattro);
+}
+
+html,
+body {
+	margin: 0;
+	min-height: 100%;
+	overflow-x: clip;
+}
+
+.wp-site-blocks {
+	gap: 0;
+	padding: 0;
+}
+
+.wp-site-blocks > * {
+	margin-block-start: 0 !important;
+}
+
+.reference-main {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	gap: 0;
+	--wp--style--block-gap: 0;
+}
+
+.reference-main > * + * {
+	margin-block-start: 0 !important;
+}
+
+.reference-main .wp-block-post-content {
+	gap: 0;
+	--wp--style--block-gap: 0;
+}
+
+.reference-main .wp-block-post-content > * + * {
+	margin-block-start: 0 !important;
+}
+
+.reference-main figure {
+	margin: 0;
+}
+
+.reference-main > .wp-block-html,
+.reference-main > .wp-block-html > section {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.wp-block-html:has(> .reference-header),
+.wp-block-html:has(> .reference-header) > .reference-header {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.weloobeai-prose {
+	max-width: 72ch;
+	color: var(--color-ink, #1a1a1a);
+	font-size: 1.0625rem;
+	line-height: 1.75;
+}
+
+.weloobeai-prose > :first-child {
+	margin-top: 0;
+}
+
+.weloobeai-prose h2 {
+	margin: 3rem 0 0;
+	padding-top: 1.25rem;
+	border-top: 2px solid rgba(14, 24, 34, 0.8);
+	color: var(--color-night, #0e1822);
+	font-family: var(--font-display);
+	font-size: 1.375rem;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.weloobeai-prose > h2:first-child {
+	padding-top: 1.25rem;
+}
+
+.weloobeai-prose h3 {
+	margin: 2rem 0 0;
+	color: var(--color-night, #0e1822);
+	font-family: var(--font-display);
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.weloobeai-prose p,
+.weloobeai-prose ul,
+.weloobeai-prose ol {
+	margin: 1rem 0 0;
+	color: var(--color-muted, #5b6573);
+}
+
+.weloobeai-prose ul,
+.weloobeai-prose ol {
+	padding-left: 1.25rem;
+}
+
+.weloobeai-prose ul {
+	list-style: disc;
+}
+
+.weloobeai-prose ol {
+	list-style: decimal;
+}
+
+.weloobeai-prose a {
+	color: var(--color-green, #1b5e3b);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.weloobeai-prose a:hover {
+	color: var(--color-night, #0e1822);
+}
+
+.weloobeai-prose .weloobeai-prose-note {
+	margin-top: 3rem;
+	font-size: 0.875rem;
+}
+
+html.reference-js :is([data-reference-reveal], .wlb-reveal) {
+	opacity: 0;
+	translate: 0 24px;
+	transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--reference-reveal-delay, 0ms), translate 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--reference-reveal-delay, 0ms);
+}
+
+html.reference-js :is([data-reference-reveal], .wlb-reveal).reference-visible {
+	opacity: 1;
+	translate: 0 0;
+}
+
+html.reference-js :is([data-reference-reveal], .wlb-reveal).reference-visible.animate-rise {
+	animation: none;
+	transform: none;
+}
+
+[data-reference-bubble] {
+	animation: reference-bubble-in 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-reference-bubble]:nth-child(1) { animation-delay: 400ms; }
+[data-reference-bubble]:nth-child(2) { animation-delay: 1000ms; }
+[data-reference-bubble]:nth-child(3) { animation-delay: 1600ms; }
+[data-reference-bubble]:nth-child(4) { animation-delay: 2200ms; }
+[data-reference-bubble]:nth-child(5) { animation-delay: 2800ms; }
+[data-reference-bubble]:nth-child(6) { animation-delay: 3400ms; }
+
+[data-reference-float].reference-visible {
+	animation: reference-float 6s 1.2s ease-in-out infinite;
+}
+
+@keyframes reference-bubble-in {
+	from { opacity: 0; scale: 0; }
+	to { opacity: 1; scale: 1; }
+}
+
+[data-mobile-menu][hidden] {
+	display: none !important;
+}
+
+[data-mobile-menu]:not([hidden]) [data-menu-panel] {
+	animation: reference-drawer-in 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes reference-drawer-in {
+	from { translate: 100% 0; }
+	to { translate: 0 0; }
+}
+
+@keyframes reference-float {
+	50% { translate: 0 -6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.reference-js :is([data-reference-reveal], .wlb-reveal) {
+		opacity: 1;
+		translate: none;
+		transition: none;
+	}
+
+	[data-reference-bubble],
+	[data-reference-float].reference-visible,
+	[data-mobile-menu]:not([hidden]) [data-menu-panel] {
+		animation: none;
+	}
+}
+.weloobeai-footer-bar {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+	.weloobeai-footer-bar {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+}
+
+[data-reference-bar] {
+	transform-box: fill-box;
+	transform-origin: bottom;
+}
+
+html.reference-js [data-reference-bar] {
+	transform: scaleY(0);
+	transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.reference-js .reference-visible [data-reference-bar] {
+	transform: scaleY(1);
+}
+
+html.reference-js .reference-visible g:nth-child(1) > [data-reference-bar] { transition-delay: 100ms; }
+html.reference-js .reference-visible g:nth-child(2) > [data-reference-bar] { transition-delay: 180ms; }
+html.reference-js .reference-visible g:nth-child(3) > [data-reference-bar] { transition-delay: 260ms; }
+html.reference-js .reference-visible g:nth-child(4) > [data-reference-bar] { transition-delay: 340ms; }
+html.reference-js .reference-visible g:nth-child(5) > [data-reference-bar] { transition-delay: 420ms; }
+
+@media (prefers-reduced-motion: reduce) {
+	html.reference-js [data-reference-bar] {
+		transform: none;
+		transition: none;
+	}
+}
+
+/* Couvertures vidéo (hero d'accueil et partie « page-hero ») */
+.wlb-video-hero.wp-block-cover {
+	display: block;
+	min-height: 0;
+	padding: 0;
+	background-color: var(--color-night, #0e1822);
+	color: var(--color-cream, #f3f1ec);
+	overflow: hidden;
+}
+
+.wlb-video-hero > .wp-block-cover__inner-container {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	color: inherit;
+}
+
+@media (max-width: 1023px) {
+	.wlb-video-hero > .wp-block-cover__background {
+		background: linear-gradient(90deg, rgba(14, 24, 34, 0.88) 0%, rgba(14, 24, 34, 0.82) 100%) !important;
+	}
+}
+
+.weloobeai-hero-toggle {
+	position: absolute;
+	right: clamp(1rem, 3vw, 2.5rem);
+	bottom: clamp(1rem, 3vw, 2rem);
+	z-index: 2;
+	display: grid;
+	width: 2.75rem;
+	height: 2.75rem;
+	place-items: center;
+	border: 1px solid rgba(243, 241, 236, 0.35);
+	border-radius: 9999px;
+	background: rgba(14, 24, 34, 0.55);
+	color: var(--color-cream, #f3f1ec);
+	cursor: pointer;
+	backdrop-filter: blur(6px);
+	transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.weloobeai-hero-toggle[hidden] {
+	display: none;
+}
+
+.weloobeai-hero-toggle:hover {
+	border-color: var(--color-gold, #d4a84b);
+	background: rgba(14, 24, 34, 0.8);
+}
+
+.weloobeai-hero-toggle:focus-visible {
+	outline: 2px solid var(--color-gold, #d4a84b);
+	outline-offset: 3px;
+}
+
+.weloobeai-hero-toggle svg {
+	width: 1rem;
+	height: 1rem;
+	fill: currentColor;
+}
+
+.weloobeai-hero-toggle .weloobeai-hero-toggle__play,
+.weloobeai-hero-toggle.is-paused .weloobeai-hero-toggle__pause {
+	display: none;
+}
+
+.weloobeai-hero-toggle.is-paused .weloobeai-hero-toggle__play {
+	display: block;
+}
+
+/* Modèle « Pleine largeur (Elementor) » : contenu sans contrainte de largeur, sous le hero de page. */
+.weloobeai-full-width .wp-block-post-content > .elementor {
+	width: 100%;
+	max-width: none;
+}
+
+/* Identité WELOOBEAI pour le contenu Elementor uniquement (variables du kit global). */
+.elementor :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--e-global-color-secondary, #0e1822);
+	font-family: var(--e-global-typography-primary-font-family, satoshi), ui-sans-serif, system-ui, sans-serif;
+	font-weight: var(--e-global-typography-primary-font-weight, 700);
+}
+
+.elementor .elementor-widget-text-editor {
+	color: var(--e-global-color-text, #1a1a1a);
+	font-family: var(--e-global-typography-text-font-family, "Quattrocento Sans"), ui-sans-serif, system-ui, sans-serif;
+	line-height: 1.6;
+}
+
+.elementor .elementor-widget-text-editor a {
+	color: var(--e-global-color-primary, #1b5e3b);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.elementor .elementor-widget-text-editor a:hover {
+	color: var(--e-global-color-accent, #d4a84b);
+}
+
+.elementor .elementor-widget-button .elementor-button {
+	border-radius: 9999px;
+	background-color: var(--e-global-color-accent, #d4a84b);
+	color: var(--e-global-color-secondary, #0e1822);
+	padding: 14px 24px;
+	font-family: var(--e-global-typography-accent-font-family, satoshi), ui-sans-serif, system-ui, sans-serif;
+	font-weight: var(--e-global-typography-accent-font-weight, 700);
+}
+
+/* Hero de page : 60vh (50vh sur mobile), texte limité à 660 px pour un contraste AA sur la vidéo. */
+.wlb-page-hero.wp-block-cover {
+	display: flex;
+	min-height: 50vh;
+	min-height: 50svh;
+	align-items: flex-end;
+}
+
+@media (min-width: 768px) {
+	.wlb-page-hero.wp-block-cover {
+		min-height: 60vh;
+		min-height: 60svh;
+	}
+}
+
+.wlb-page-hero__content {
+	padding-top: 7rem;
+	padding-bottom: 3.5rem;
+}
+
+@media (min-width: 768px) {
+	.wlb-page-hero__content {
+		padding-top: 8.5rem;
+		padding-bottom: 4.5rem;
+	}
+}
+
+.wlb-page-hero__content > * {
+	max-width: 41.25rem;
+	margin: 0;
+}
+
+.wlb-page-hero__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	color: var(--color-gold, #d4a84b);
+	font-family: var(--font-display);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.wlb-page-hero__eyebrow::before {
+	content: "";
+	width: 2rem;
+	height: 1px;
+	background: currentColor;
+}
+
+.wlb-page-hero .wlb-page-hero__title {
+	margin-top: 1.5rem;
+	color: var(--color-cream, #f3f1ec);
+	font-family: var(--font-display);
+	font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+	font-weight: 700;
+	line-height: 1.06;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+
+.wlb-page-hero .wlb-page-hero__title::after {
+	content: "";
+	display: block;
+	width: 5rem;
+	height: 3px;
+	margin-top: 1.5rem;
+	border-radius: 9999px;
+	background: var(--color-gold, #d4a84b);
+}
+
+.wlb-page-hero .wlb-page-hero__excerpt {
+	margin-top: 1.5rem;
+	color: var(--color-mist, #c9d2db);
+	font-size: 1.125rem;
+	line-height: 1.625;
+}
+
+.wlb-page-hero .wlb-page-hero__excerpt p {
+	margin: 0;
+}
+
+/* Modèle « Page sans hero vidéo » : en-tête opaque, titre sur fond clair. */
+.wlb-no-hero {
+	padding: 8.5rem 0 5rem;
+}
+
+.wlb-no-hero .wlb-no-hero__title {
+	max-width: 56rem;
+	margin: 0 0 2.5rem;
+	color: var(--color-night, #0e1822);
+	font-family: var(--font-display);
+	font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+	font-weight: 700;
+	line-height: 1.06;
+	letter-spacing: -0.025em;
+}
+
+/* Boutons de la page 404 */
+.weloobeai-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 2rem;
+}
+
+.weloobeai-prose .weloobeai-button .wp-block-button__link {
+	display: inline-flex;
+	min-height: 3rem;
+	align-items: center;
+	padding: 0.75rem 1.5rem;
+	border: 1px solid var(--color-gold, #d4a84b);
+	border-radius: 9999px;
+	background: var(--color-gold, #d4a84b);
+	color: var(--color-night, #0e1822);
+	font-family: var(--font-display);
+	font-size: 0.9375rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.weloobeai-prose .weloobeai-button.is-style-outline .wp-block-button__link {
+	border-color: rgba(14, 24, 34, 0.25);
+	background: transparent;
+}
+
+.weloobeai-prose .weloobeai-button .wp-block-button__link:hover {
+	border-color: var(--color-night, #0e1822);
+}
+
+/* Coordonnées non renseignées (Réglages > Coordonnées WELOOBEAI) : masquées avec leur libellé, jamais de {{…}} visible.
+   Règles séparées : un sélecteur invalide n'annule ainsi que sa propre règle. */
+.wlb-contact-missing {
+	display: none !important;
+}
+
+:is(li, dd, div, p):has(> .wlb-contact-missing:only-child) {
+	display: none !important;
+}
+
+dl > div:has(> dd > .wlb-contact-missing:only-child) {
+	display: none !important;
+}
+
+/* Liste dont chaque élément est une coordonnée manquante (ex. réseaux sociaux). */
+ul:has(> li > .wlb-contact-missing):not(:has(> li > :not(.wlb-contact-missing))) {
+	display: none !important;
+}
+
+/* Libellé (« Suivez-nous ») d'un bloc de réseaux dont aucun n'est renseigné. */
+div:has(> ul > li > .wlb-contact-missing):not(:has(a[data-weloobeai-contact]:not(.wlb-contact-missing))) > p.uppercase:has(+ ul) {
+	display: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Blocs natifs (éditeur WordPress) : boutons, listes, sur-titres       */
+/* ------------------------------------------------------------------ */
+
+/* Boutons : style choisi dans le panneau « Styles » du bloc (Or, Contour, Vert) ; or par défaut.
+   Options dans Avancé > Classes CSS supplémentaires : wlb-btn-arrow (flèche), wlb-btn-block (pleine largeur). */
+.wp-block-button .wp-block-button__link {
+	display: inline-flex;
+	min-height: 3rem;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	border: 1px solid transparent;
+	border-radius: 9999px;
+	padding: 0.75rem 1.5rem;
+	font-family: var(--font-display);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.25;
+	white-space: nowrap;
+	text-decoration: none;
+	transition: background-color 300ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms cubic-bezier(0.16, 1, 0.3, 1), transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wp-block-button .wp-block-button__link:active {
+	transform: scale(0.98);
+}
+
+.wp-block-button:is(.is-style-wlb-gold, .wlb-btn-gold, :not([class*="is-style-"]):not([class*="wlb-btn-"])) .wp-block-button__link {
+	background-color: var(--color-gold, #d4a84b);
+	color: var(--color-night, #0e1822);
+}
+
+.wp-block-button:is(.is-style-wlb-gold, .wlb-btn-gold, :not([class*="is-style-"]):not([class*="wlb-btn-"])) .wp-block-button__link:hover {
+	background-color: var(--color-gold-soft, #e2bf73);
+}
+
+.wp-block-button:is(.is-style-wlb-green, .wlb-btn-green) .wp-block-button__link {
+	background-color: var(--color-green, #1b5e3b);
+	color: var(--color-cream, #f3f1ec);
+}
+
+.wp-block-button:is(.is-style-wlb-green, .wlb-btn-green) .wp-block-button__link:hover {
+	background-color: var(--color-green-deep, #154a2f);
+}
+
+.wp-block-button:is(.is-style-wlb-ghost, .wlb-btn-ghost) .wp-block-button__link {
+	border-color: rgba(243, 241, 236, 0.4);
+	background-color: transparent;
+	color: var(--color-cream, #f3f1ec);
+}
+
+.wp-block-button:is(.is-style-wlb-ghost, .wlb-btn-ghost) .wp-block-button__link:hover {
+	border-color: var(--color-cream, #f3f1ec);
+	background-color: rgba(243, 241, 236, 0.05);
+}
+
+.wp-block-button.wlb-btn-block,
+.wp-block-button.wlb-btn-block .wp-block-button__link {
+	width: 100%;
+}
+
+.wp-block-buttons:has(> .wlb-btn-block) {
+	display: flex;
+}
+
+.wp-block-button.wlb-btn-arrow .wp-block-button__link::after {
+	content: "";
+	width: 1rem;
+	height: 1rem;
+	flex-shrink: 0;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wp-block-button.wlb-btn-arrow .wp-block-button__link:hover::after {
+	transform: translate(2px, -2px);
+}
+
+/* Listes : coche (wlb-list-check) ou tiret (wlb-list-dash) devant chaque élément. */
+:is(.is-style-wlb-check, .wlb-list-check) > li::before,
+:is(.is-style-wlb-dash, .wlb-list-dash) > li::before {
+	content: "";
+	flex-shrink: 0;
+}
+
+:is(.is-style-wlb-check, .wlb-list-check) > li::before {
+	width: 1rem;
+	height: 1rem;
+	margin-top: 0.2em;
+	background-color: var(--wlb-green-bright, #5bc48a);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.bg-green :is(.is-style-wlb-check, .wlb-list-check) > li::before {
+	background-color: var(--color-gold, #d4a84b);
+}
+
+:is(.is-style-wlb-dash, .wlb-list-dash) > li::before {
+	width: 0.75rem;
+	height: 1px;
+	margin-top: 9px;
+	background-color: currentColor;
+	opacity: 0.4;
+}
+
+/* Sur-titre : trait or devant le texte. */
+.wlb-eyebrow-line::before {
+	content: "";
+	display: block;
+	width: 2rem;
+	height: 1px;
+	flex-shrink: 0;
+	background-color: currentColor;
+}
+
+/* Onglets de tarifs : panneaux masqués sur le site, tous visibles dans l'éditeur pour les modifier. */
+body:not(.editor-styles-wrapper) .wlb-tab-hidden {
+	display: none;
+}
+
+/* Blocs natifs : ligne « libellé + coordonnée » ou groupe de réseaux sociaux dont aucune coordonnée n'est renseignée. */
+div:has(> p > .wlb-contact-missing:only-child):not(:has(> p > a:not(.wlb-contact-missing))) {
+	display: none !important;
+}
+
+/* Listes modifiables : le style est porté par la liste, donc tout élément ajouté dans l'éditeur est identique aux autres. */
+:is(.is-style-wlb-check, .wlb-list-check) > li,
+:is(.is-style-wlb-dash, .wlb-list-dash) > li {
+	display: flex;
+	gap: 0.75rem;
+}
+
+:is(.is-style-wlb-check, .wlb-list-check) > li {
+	font-size: 15px;
+}
+
+:is(.is-style-wlb-tags, .wlb-list-tags) > li {
+	border: 1px solid var(--color-night-line, #243246);
+	border-radius: 9999px;
+	padding: 0.25rem 0.75rem;
+	color: var(--color-mist, #c9d2db);
+	font-size: 0.75rem;
+	line-height: 1rem;
+}
+
+/* Listes : style « Étiquettes » en ligne. */
+.is-style-wlb-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Blocs ajoutés dans l'éditeur (sans classe de design) : rendu propre  */
+/* par défaut. Sur le site ils n'ont aucune classe ; dans l'éditeur,    */
+/* seulement celles de l'éditeur. Les blocs du design ne sont pas visés. */
+/* ------------------------------------------------------------------ */
+.wp-block-post-content p:not([class]),
+.wp-block-post-content p[class="wp-block-paragraph"],
+.editor-styles-wrapper p.wp-block-paragraph:not([class*="text-"]):not([class*="mt-"]):not([class*="font-"]):not([class*="wlb-"]):not([class*="leading-"]):not([class*="max-w"]):not([class*="uppercase"]):not([class*="flex"]):not([class*="block"]):not([class*="absolute"]):not([class*="tracking"]):not([class*="weloobeai"]):not([class*="sr-only"]) {
+	margin-top: 1rem;
+	max-width: 65ch;
+	color: var(--wlb-muted, #a3afbc);
+	font-size: 1.0625rem;
+	line-height: 1.7;
+}
+
+.wp-block-post-content :is(h2, h3, h4)[class="wp-block-heading"],
+.editor-styles-wrapper :is(h2, h3, h4).wp-block-heading:not([class*="text-"]):not([class*="font-"]):not([class*="wlb-"]):not([class*="sr-only"]) {
+	margin-top: 2rem;
+	color: var(--wlb-text, #f3f1ec);
+	font-family: var(--font-display);
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+.wp-block-post-content h2[class="wp-block-heading"],
+.editor-styles-wrapper h2.wp-block-heading:not([class*="text-"]):not([class*="font-"]):not([class*="wlb-"]):not([class*="sr-only"]) {
+	font-size: clamp(1.875rem, 1.4rem + 1.6vw, 3rem);
+}
+
+.wp-block-post-content h3[class="wp-block-heading"],
+.editor-styles-wrapper h3.wp-block-heading:not([class*="text-"]):not([class*="font-"]):not([class*="wlb-"]):not([class*="sr-only"]) {
+	font-size: 1.5rem;
+}
+
+.wp-block-post-content h4[class="wp-block-heading"],
+.editor-styles-wrapper h4.wp-block-heading:not([class*="text-"]):not([class*="font-"]):not([class*="wlb-"]):not([class*="sr-only"]) {
+	font-size: 1.25rem;
+}
+
+.wp-block-post-content :is(ul, ol)[class="wp-block-list"],
+.editor-styles-wrapper :is(ul, ol).wp-block-list:not([class*="is-style-"]):not([class*="mt-"]):not([class*="flex"]):not([class*="space-"]):not([class*="grid"]) {
+	margin-top: 1rem;
+	padding-left: 1.25rem;
+	color: var(--wlb-muted, #a3afbc);
+	line-height: 1.7;
+	list-style: disc;
+}
+
+.wp-block-post-content ol[class="wp-block-list"],
+.editor-styles-wrapper ol.wp-block-list:not([class*="is-style-"]):not([class*="mt-"]):not([class*="flex"]):not([class*="space-"]):not([class*="grid"]) {
+	list-style: decimal;
+}
+
+/* Boutons ajoutés : alignés et espacés. */
+.wp-block-buttons:not([class*="flex"]) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.wp-block-post-content .wp-block-buttons:not([class*="mt-"]):not(:first-child) {
+	margin-top: 1.5rem;
+}

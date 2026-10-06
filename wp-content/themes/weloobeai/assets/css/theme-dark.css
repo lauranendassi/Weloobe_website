@@ -1,0 +1,354 @@
+/**
+ * WELOOBEAI : thème sombre « tech ».
+ * Chargé après site-reference.css (Tailwind compilé, en @layer) et reference-overrides.css.
+ * Ces règles sont hors couche : elles l'emportent sur les utilitaires Tailwind sans !important.
+ *
+ * Les sections claires de la référence (.on-light, section.bg-cream, section.bg-paper) passent en nuit ;
+ * leurs couleurs de texte, bordures et cartes sont remappées. Les surfaces or et vertes restent inchangées.
+ */
+
+@font-face {
+	font-family: "JetBrains Mono";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("../fonts/jetbrains-mono-500.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "JetBrains Mono";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/jetbrains-mono-700.woff2") format("woff2");
+}
+
+:root {
+	--wlb-bg: #0b141d;
+	--wlb-bg-2: #0e1822;
+	--wlb-card: rgba(23, 34, 51, 0.62);
+	--wlb-card-solid: #142030;
+	--wlb-line: rgba(243, 241, 236, 0.09);
+	--wlb-line-strong: rgba(243, 241, 236, 0.17);
+	--wlb-text: #f3f1ec;
+	--wlb-muted: #a3afbc;
+	--wlb-gold: #d4a84b;
+	--wlb-green: #1b5e3b;
+	--wlb-green-bright: #5bc48a;
+	--wlb-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+	--wlb-ease: cubic-bezier(0.16, 1, 0.3, 1);
+	color-scheme: dark;
+}
+
+html,
+body {
+	background-color: var(--wlb-bg);
+	color: var(--wlb-text);
+}
+
+::selection {
+	background: rgba(212, 168, 75, 0.35);
+	color: var(--wlb-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Sections claires de la référence → nuit (deux teintes alternées)    */
+/* ------------------------------------------------------------------ */
+
+section:is(.on-light, .bg-cream) {
+	background-color: var(--wlb-bg-2);
+	color: var(--wlb-text);
+}
+
+section.bg-paper {
+	background-color: var(--wlb-bg);
+	color: var(--wlb-text);
+}
+
+/* Fine séparation entre sections sombres consécutives. */
+.reference-main section[class*="py-20"] {
+	box-shadow: inset 0 1px 0 var(--wlb-line);
+}
+
+/* Texte */
+:is(.on-light, section.bg-cream, section.bg-paper) :is(.text-night, .text-ink):not(.bg-gold, .bg-gold *),
+:is(.on-light, section.bg-cream, section.bg-paper) :is(h2, h3, h4, dt):not(.bg-gold *, .bg-green *) {
+	color: var(--wlb-text);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .text-muted:not(.bg-gold *) {
+	color: var(--wlb-muted);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .text-gold-ink {
+	color: var(--wlb-gold);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .text-green:not(.bg-gold *) {
+	color: var(--wlb-green-bright);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .bg-gold-ink {
+	background-color: var(--wlb-gold);
+}
+
+/* Traits et bordures */
+:is(.on-light, section.bg-cream, section.bg-paper) :is(.border-line, .border-night\/25) {
+	border-color: var(--wlb-line-strong);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .border-night\/80 {
+	border-color: var(--wlb-line-strong);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .border-gold-ink\/60 {
+	border-color: rgba(212, 168, 75, 0.6);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .bg-line {
+	background-color: var(--wlb-line-strong);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .bg-night\/40 {
+	background-color: rgba(243, 241, 236, 0.3);
+}
+
+/* Pastilles de la feuille de route : contour de la couleur du fond. */
+:is(.on-light, section.bg-cream, section.bg-paper) .border-cream {
+	border-color: var(--wlb-bg-2);
+}
+
+/* Cartes : verre sombre */
+:is(.on-light, section.bg-cream, section.bg-paper) :is(.bg-paper, .bg-cream):not(section),
+:is(.on-light, section.bg-cream, section.bg-paper) .bg-night:not(section) {
+	background-color: var(--wlb-card);
+	border-color: var(--wlb-line-strong);
+	box-shadow: inset 0 1px 0 rgba(243, 241, 236, 0.05);
+	backdrop-filter: blur(10px);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .bg-night:not(section):not([class*="border"]) {
+	box-shadow: inset 0 0 0 1px var(--wlb-line-strong), inset 0 1px 0 rgba(243, 241, 236, 0.05);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .bg-white {
+	background-color: var(--wlb-bg);
+}
+
+/* États de survol hérités du fond clair */
+:is(.on-light, section.bg-cream, section.bg-paper) .hover\:text-night:hover,
+:is(.on-light, section.bg-cream, section.bg-paper) .group:hover .group-hover\:text-night {
+	color: var(--wlb-text);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .hover\:bg-night\/5:hover {
+	background-color: rgba(243, 241, 236, 0.06);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .hover\:border-night:hover {
+	border-color: rgba(243, 241, 236, 0.5);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) .group:hover .group-hover\:border-gold-ink,
+:is(.on-light, section.bg-cream, section.bg-paper) .group:hover .group-hover\:border-gold-ink\/40 {
+	border-color: rgba(212, 168, 75, 0.6);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) :focus-visible {
+	outline-color: var(--wlb-gold);
+}
+
+/* Formulaires */
+:is(.on-light, section.bg-cream, section.bg-paper) :is(input, select, textarea) {
+	background-color: var(--wlb-bg);
+	color: var(--wlb-text);
+	border-color: var(--wlb-line-strong);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) :is(input, textarea)::placeholder {
+	color: #8794a3;
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) :is(input, select, textarea):focus {
+	border-color: var(--wlb-gold);
+	box-shadow: 0 0 0 3px rgba(212, 168, 75, 0.18);
+}
+
+:is(.on-light, section.bg-cream, section.bg-paper) option {
+	background-color: var(--wlb-bg-2);
+	color: var(--wlb-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Couche « tech »                                                      */
+/* ------------------------------------------------------------------ */
+
+/* Grille fine + halo vert : chiffres clés, tarifs, appel à l'action. */
+section.wlb-section-chiffres,
+section#tarifs,
+section.wlb-section-cta {
+	background:
+		radial-gradient(70% 90% at 85% 0%, rgba(27, 94, 59, 0.42), transparent 62%),
+		radial-gradient(ellipse 80% 70% at 50% 40%, transparent 0%, var(--wlb-bg-2) 78%),
+		linear-gradient(rgba(243, 241, 236, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+		linear-gradient(90deg, rgba(243, 241, 236, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+		var(--wlb-bg-2);
+}
+
+section.wlb-section-cta {
+	background:
+		radial-gradient(60% 100% at 50% 100%, rgba(27, 94, 59, 0.6), transparent 70%),
+		radial-gradient(40% 60% at 50% 0%, rgba(212, 168, 75, 0.12), transparent 70%),
+		radial-gradient(ellipse 80% 80% at 50% 50%, transparent 0%, var(--wlb-bg) 80%),
+		linear-gradient(rgba(243, 241, 236, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+		linear-gradient(90deg, rgba(243, 241, 236, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+		var(--wlb-bg);
+}
+
+/* Le motif « ville » d'origine reste en filigrane. */
+section:is(.wlb-section-chiffres, .wlb-section-cta) svg.absolute {
+	opacity: 0.35;
+}
+
+/* Police mono : libellés techniques (sur-titres, intitulés, étapes). Les grands chiffres restent en Satoshi. */
+p.uppercase[class*="tracking-[0.2em]"],
+p.uppercase[class*="tracking-[0.14em]"],
+dt.uppercase,
+.wlb-page-hero__eyebrow,
+#tarifs p.mt-8 > span.font-display + span {
+	font-family: var(--wlb-mono);
+}
+
+p.uppercase[class*="tracking-[0.2em]"],
+.wlb-page-hero__eyebrow {
+	letter-spacing: 0.16em;
+	font-weight: 500;
+}
+
+:is([data-count], .wlb-count),
+#tarifs p.mt-8 > span.font-display {
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.03em;
+}
+
+/* Un seul trait or par page : celui du hero de page. Les traits sous chaque titre de section disparaissent. */
+span[aria-hidden="true"].h-\[3px\].w-20.rounded-full {
+	display: none;
+}
+
+/* Titres de section plus nets. */
+.reference-main h2 {
+	letter-spacing: -0.035em;
+}
+
+/* Halo qui suit le curseur et bordure or au survol (classe ajoutée par theme.js aux cartes). */
+.wlb-spot:not(.absolute, .fixed, .sticky) {
+	position: relative;
+}
+
+.wlb-spot {
+	isolation: isolate;
+	transition: border-color 300ms var(--wlb-ease), box-shadow 300ms var(--wlb-ease);
+}
+
+.wlb-spot::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	border-radius: inherit;
+	background: radial-gradient(340px circle at var(--wlb-x, 50%) var(--wlb-y, 50%), rgba(212, 168, 75, 0.13), rgba(91, 196, 138, 0.05) 45%, transparent 70%);
+	opacity: 0;
+	transition: opacity 300ms var(--wlb-ease);
+	pointer-events: none;
+}
+
+.wlb-spot:hover,
+.wlb-spot:focus-within {
+	border-color: rgba(212, 168, 75, 0.45);
+}
+
+.wlb-spot:hover::after,
+.wlb-spot:focus-within::after {
+	opacity: 1;
+}
+
+/* En-tête au défilement : verre sombre (plus de bascule en clair). */
+.reference-header.wlb-header-solid {
+	background-color: rgba(11, 20, 29, 0.78);
+	box-shadow: inset 0 -1px 0 var(--wlb-line), 0 12px 40px -20px rgba(0, 0, 0, 0.8);
+	backdrop-filter: blur(14px) saturate(140%);
+	-webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* ------------------------------------------------------------------ */
+/* Contenus WordPress et Elementor sur fond sombre                      */
+/* ------------------------------------------------------------------ */
+
+.weloobeai-prose {
+	color: var(--wlb-text);
+}
+
+.weloobeai-prose :is(h2, h3) {
+	color: var(--wlb-text);
+}
+
+.weloobeai-prose h2 {
+	border-top-color: var(--wlb-line-strong);
+}
+
+.weloobeai-prose :is(p, ul, ol) {
+	color: var(--wlb-muted);
+}
+
+.weloobeai-prose a {
+	color: var(--wlb-green-bright);
+}
+
+.weloobeai-prose a:hover {
+	color: var(--wlb-gold);
+}
+
+.weloobeai-prose .weloobeai-button .wp-block-button__link {
+	color: #0e1822;
+}
+
+.weloobeai-prose .weloobeai-button.is-style-outline .wp-block-button__link {
+	border-color: var(--wlb-line-strong);
+	color: var(--wlb-text);
+}
+
+.weloobeai-prose .weloobeai-button .wp-block-button__link:hover {
+	border-color: var(--wlb-gold);
+}
+
+.wlb-no-hero .wlb-no-hero__title {
+	color: var(--wlb-text);
+}
+
+.elementor :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--wlb-text);
+}
+
+.elementor .elementor-widget-text-editor {
+	color: var(--wlb-muted);
+}
+
+.elementor .elementor-widget-text-editor a {
+	color: var(--wlb-green-bright);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wlb-spot::after {
+		transition: none;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	:is(.on-light, section.bg-cream, section.bg-paper) :is(.bg-paper, .bg-cream, .bg-night):not(section),
+	.reference-header.wlb-header-solid {
+		background-color: var(--wlb-card-solid);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}

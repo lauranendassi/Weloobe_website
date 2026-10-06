@@ -1,0 +1,24 @@
+# WELOOBEAI : aperçu privé par tunnel Cloudflare.
+# En localhost / 127.0.0.1 : accès libre. Toute autre adresse (tunnel, réseau) : identifiant et mot de passe.
+# Tunnel en HTTP simple : redirection vers HTTPS avant toute demande de mot de passe (jamais d'identifiants en clair).
+<If "! (%{HTTP_HOST} =~ /^(localhost|127\.0\.0\.1)(:[0-9]+)?$/i) && %{HTTP:X-Forwarded-Proto} == 'http'">
+	Require all granted
+	Redirect 301 "https://%{HTTP_HOST}%{REQUEST_URI}"
+</If>
+<ElseIf "! (%{HTTP_HOST} =~ /^(localhost|127\.0\.0\.1)(:[0-9]+)?$/i)">
+	AuthType Basic
+	AuthName "WELOOBEAI - apercu prive"
+	AuthUserFile "C:/xampp/apache/conf/weloobeai-tunnel.htpasswd"
+	Require valid-user
+	Header always set X-Robots-Tag "noindex, nofollow"
+</ElseIf>
+
+# Pas de liste de dossiers ; la racine mène au site.
+Options -Indexes
+RedirectMatch 302 "^/$" "/wordpress/"
+
+# Fichiers de travail hors WordPress : jamais servis par le web.
+RedirectMatch 404 "(?i)^/wordpress/(Site-Weloobe|videos|\.claude|\.vscode|\.git)(/|$)"
+RedirectMatch 404 "(?i)^/wordpress/(wp-cli\.phar|wp\.bat|skills-lock\.json|readme\.html|license\.txt|wp-config-sample\.php|README-WELOOBEAI\.md)$"
+RedirectMatch 404 "(?i)/\.(?!well-known/)[^/]+"
+RedirectMatch 404 "(?i)\.(bak|sql|log|md|phar|bat|ps1|sh)$"

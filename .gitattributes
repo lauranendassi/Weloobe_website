@@ -1,0 +1,9 @@
+# Fins de ligne cohérentes ; scripts Windows en CRLF ; médias en binaire.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.mp4 binary
+*.webm binary
+*.jpg binary
+*.png binary
+*.woff2 binary
+*.ttf binary

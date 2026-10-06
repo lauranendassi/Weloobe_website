@@ -1,0 +1,31 @@
+<!-- wp:template-part {"slug":"header","theme":"weloobeai","area":"header"} /-->
+<!-- wp:group {"tagName":"main","className":"reference-main","layout":{"type":"default"}} -->
+<main id="contenu" class="wp-block-group reference-main">
+	<!-- wp:template-part {"slug":"page-hero","theme":"weloobeai","area":"uncategorized"} /-->
+	<!-- wp:group {"tagName":"section","className":"on-light bg-paper py-20 md:py-28","layout":{"type":"default"}} -->
+	<section class="wp-block-group on-light bg-paper py-20 md:py-28">
+		<!-- wp:group {"className":"container-site","layout":{"type":"default"}} -->
+		<div class="wp-block-group container-site">
+			<!-- wp:query {"query":{"perPage":10,"postType":"post","order":"desc","orderBy":"date","inherit":true},"layout":{"type":"default"}} -->
+			<div class="wp-block-query weloobeai-prose">
+				<!-- wp:post-template -->
+				<!-- wp:post-title {"level":2,"isLink":true} /-->
+				<!-- wp:post-excerpt {"moreText":""} /-->
+				<!-- /wp:post-template -->
+				<!-- wp:query-pagination -->
+				<!-- wp:query-pagination-previous /-->
+				<!-- wp:query-pagination-numbers /-->
+				<!-- wp:query-pagination-next /-->
+				<!-- /wp:query-pagination -->
+				<!-- wp:query-no-results -->
+				<!-- wp:paragraph --><p>Aucun contenu pour le moment.</p><!-- /wp:paragraph -->
+				<!-- /wp:query-no-results -->
+			</div>
+			<!-- /wp:query -->
+		</div>
+		<!-- /wp:group -->
+	</section>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","theme":"weloobeai","area":"footer"} /-->

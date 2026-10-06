@@ -1,0 +1,48 @@
+# Dépôt WELOOBEAI : seul le travail du projet est suivi (liste blanche).
+# WordPress, les extensions, wp-config.php et les réglages locaux restent hors du dépôt.
+
+# 1. Tout ignorer à la racine...
+/*
+
+# 2. ...sauf le projet
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/contenu/
+!/outils/
+!/Site-Weloobe/
+
+# Thème, mu-plugin et médias du hero
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/weloobeai/
+!/wp-content/mu-plugins/
+/wp-content/mu-plugins/*
+!/wp-content/mu-plugins/weloobeai-adresse-dynamique.php
+!/wp-content/uploads/
+/wp-content/uploads/*
+!/wp-content/uploads/2026/
+/wp-content/uploads/2026/*
+!/wp-content/uploads/2026/10/
+/wp-content/uploads/2026/10/*
+!/wp-content/uploads/2026/10/hero.mp4
+!/wp-content/uploads/2026/10/hero.webm
+!/wp-content/uploads/2026/10/hero-mobile.mp4
+!/wp-content/uploads/2026/10/hero-poster.jpg
+
+# Projet de référence Next.js : sources seulement
+/Site-Weloobe/node_modules/
+/Site-Weloobe/.next/
+/Site-Weloobe/out/
+/Site-Weloobe/.claude/
+
+# Fichiers générés par les scripts de partage
+/outils/weloobeai-tunnel.log
+/outils/weloobeai-adresse.txt
+
+# Divers
+.DS_Store
+Thumbs.db
+*.log

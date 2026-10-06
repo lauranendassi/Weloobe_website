@@ -1,0 +1,63 @@
+/**
+ * WELOOBEAI : réglages propres à l'éditeur de blocs.
+ * Chargé uniquement dans l'éditeur (add_editor_style), après le design du site et le thème sombre.
+ */
+
+/* L'éditeur place chaque bloc en position relative : on rétablit les positionnements du design. */
+.block-editor-block-list__block.absolute {
+	position: absolute;
+}
+
+@media (min-width: 1024px) {
+	.block-editor-block-list__block.lg\:sticky {
+		position: sticky;
+	}
+}
+
+/* Visuels WELOOBEAI : l'enveloppe de l'éditeur ne change pas la mise en page. */
+.wlb-visuel {
+	display: contents;
+}
+
+/* Titre de la page : discret, aligné sur la largeur du site (il n'apparaît pas sur le site). */
+.edit-post-visual-editor__post-title-wrapper,
+.editor-visual-editor__post-title-wrapper {
+	max-width: 1280px;
+	margin: 0 auto !important;
+	padding: 28px 24px 12px;
+}
+
+.editor-post-title,
+.wp-block-post-title.editor-post-title {
+	margin: 0;
+	color: #a3afbc;
+	font-family: var(--font-display);
+	font-size: 15px !important;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* Animations d'apparition : tout est visible pendant l'édition. */
+.wlb-reveal,
+[data-reference-reveal] {
+	opacity: 1 !important;
+	translate: none !important;
+}
+
+/* Bloc sélectionné ou survolé : contour or, visible sur le fond sombre. */
+.block-editor-block-list__block.is-selected:not(.wlb-visuel)::after,
+.block-editor-block-list__block.is-hovered:not(.wlb-visuel)::after {
+	outline-color: #d4a84b !important;
+}
+
+/* Texte vide en cours de saisie : repère lisible sur le fond sombre. */
+[data-rich-text-placeholder]::after {
+	color: #8a97a6;
+	opacity: 1;
+}
+
+/* Défilement immédiat dans l'éditeur (le défilement doux du site gêne la sélection). */
+html {
+	scroll-behavior: auto !important;
+}

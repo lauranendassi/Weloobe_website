@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/*
+  Tokens WELOOBEAI (mode clair uniquement, à la demande du client).
+  Contrastes vérifiés (WCAG AA) :
+  - gold (#D4A84B) : réservé aux fonds nuit/vert et aux aplats (8,1:1 sur nuit, 3,5:1 sur vert = grands textes seulement)
+  - gold-ink (#7A5B1E) : texte or sur fond crème (5,6:1)
+  - slate (#8A97A6) : texte secondaire sur fonds nuit uniquement (6,0:1)
+  - muted (#4F5A66) : texte secondaire sur fond crème (6,2:1)
+  - mist (#C9D2DB) : texte secondaire sur fond vert (5,1:1)
+  Rayons : boutons en pilule, cartes 16px (rounded-2xl), champs 12px (rounded-xl).
+*/
+@theme {
+  --color-green: #1b5e3b;
+  --color-green-deep: #154a2f;
+  --color-gold: #d4a84b;
+  --color-gold-soft: #e2bf73;
+  --color-gold-ink: #7a5b1e;
+  --color-night: #0e1822;
+  --color-night-card: #172233;
+  --color-night-line: #243246;
+  --color-cream: #f3f1ec;
+  --color-paper: #faf9f6;
+  --color-ink: #1a1a1a;
+  --color-slate: #8a97a6;
+  --color-muted: #4f5a66;
+  --color-mist: #c9d2db;
+  --color-line: #dedad0;
+
+  --font-display: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-quattro), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-rise: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Échelle de z-index : header 40, panneau mobile 50, lien d'évitement 60. */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-light :focus-visible {
+    outline-color: var(--color-green);
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-night);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-site {
+      padding-inline: 2.5rem;
+    }
+  }
+}

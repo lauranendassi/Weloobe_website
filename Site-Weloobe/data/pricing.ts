@@ -1,0 +1,68 @@
+export const pricing = {
+  title: "Des tarifs pensés pour les PME",
+  text: "Commencez petit, montez en puissance quand votre activité le demande.",
+  note: "Prix indicatifs en FCFA (XAF), hors taxes.",
+  tabs: [
+    { id: "abonnements", label: "Abonnements" },
+    { id: "agents", label: "Agents IA" },
+    { id: "formations", label: "Formations" },
+  ],
+  featuredBadge: "Le plus choisi",
+  cta: { label: "Parlons de votre projet", href: "/contact/" },
+  subscriptions: [
+    {
+      name: "Starter",
+      audience: "Micro-entreprise",
+      price: "49 900",
+      unit: "XAF / mois",
+      features: ["Contenus IA pour vos réseaux", "Automatisations basiques", "Support WhatsApp"],
+      featured: false,
+    },
+    {
+      name: "Standard",
+      audience: "Petite entreprise",
+      price: "99 900",
+      unit: "XAF / mois",
+      features: ["Contenus IA pour vos réseaux", "Un agent IA simple", "Dashboard de suivi", "Support prioritaire"],
+      featured: true,
+    },
+    {
+      name: "Pro",
+      audience: "PME active",
+      price: "Sur devis",
+      unit: "",
+      features: ["Agents IA avancés", "Développement sur mesure", "Transformation digitale complète"],
+      featured: false,
+    },
+  ],
+  agents: [
+    {
+      name: "Basic",
+      price: "150 000",
+      prefix: "Dès",
+      unit: "XAF",
+      text: "Chatbot simple pour WhatsApp ou site web : réponses automatiques, FAQ, transfert vers un humain.",
+    },
+    {
+      name: "Standard",
+      price: "350 000",
+      prefix: "Dès",
+      unit: "XAF",
+      text: "Agent multi-fonctions : support client, suivi des leads et reporting, avec intégration CRM.",
+    },
+    {
+      name: "Avancé",
+      price: "750 000",
+      prefix: "Dès",
+      unit: "XAF",
+      text: "Copilote métier complet sur mesure. Formation incluse et maintenance pendant 6 mois.",
+    },
+  ],
+  trainingIntro: "Faites monter vos équipes en compétences sur les outils d'IA, en présentiel ou à distance.",
+  trainings: [
+    { name: "Atelier", duration: "1 jour", price: "25 000 XAF", unit: "par personne" },
+    { name: "Bootcamp", duration: "1 semaine", price: "75 000 XAF", unit: "" },
+    { name: "Programme", duration: "4 semaines", price: "150 000 XAF", unit: "" },
+    { name: "Corporate", duration: "Sur mesure", price: "Sur devis", unit: "pour vos équipes" },
+  ],
+} as const;

@@ -1,0 +1,197 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": {
+			"contentSize": "1280px",
+			"wideSize": "1280px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{
+					"slug": "green",
+					"name": "Vert WELOOBE",
+					"color": "#1B5E3B"
+				},
+				{
+					"slug": "gold",
+					"name": "Or",
+					"color": "#D4A84B"
+				},
+				{
+					"slug": "night",
+					"name": "Nuit",
+					"color": "#0E1822"
+				},
+				{
+					"slug": "card",
+					"name": "Nuit carte",
+					"color": "#172233"
+				},
+				{
+					"slug": "cream",
+					"name": "Crème",
+					"color": "#F3F1EC"
+				},
+				{
+					"slug": "ink",
+					"name": "Encre",
+					"color": "#1A1A1A"
+				},
+				{
+					"slug": "muted",
+					"name": "Gris",
+					"color": "#8A97A6"
+				},
+				{
+					"slug": "white",
+					"name": "Blanc",
+					"color": "#FFFFFF"
+				}
+			]
+		},
+		"spacing": {
+			"units": [
+				"px",
+				"rem",
+				"%",
+				"vw"
+			],
+			"spacingSizes": [
+				{
+					"slug": "20",
+					"name": "Très petit",
+					"size": "0.5rem"
+				},
+				{
+					"slug": "30",
+					"name": "Petit",
+					"size": "1rem"
+				},
+				{
+					"slug": "40",
+					"name": "Moyen",
+					"size": "1.5rem"
+				},
+				{
+					"slug": "50",
+					"name": "Grand",
+					"size": "clamp(2rem, 4vw, 3.5rem)"
+				},
+				{
+					"slug": "60",
+					"name": "Très grand",
+					"size": "clamp(3rem, 7vw, 6rem)"
+				}
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Satoshi",
+					"fontFamily": "satoshi, sans-serif"
+				},
+				{
+					"slug": "body",
+					"name": "Quattrocento Sans",
+					"fontFamily": "'Quattrocento Sans', sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Quattrocento Sans",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/fonts/quattrocento-sans-regular.woff2"
+							]
+						},
+						{
+							"fontFamily": "Quattrocento Sans",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/fonts/quattrocento-sans-bold.woff2"
+							]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "small",
+					"name": "Petit",
+					"size": "0.875rem"
+				},
+				{
+					"slug": "normal",
+					"name": "Normal",
+					"size": "1rem"
+				},
+				{
+					"slug": "large",
+					"name": "Grand",
+					"size": "clamp(1.125rem, 1.4vw, 1.375rem)"
+				},
+				{
+					"slug": "x-large",
+					"name": "Très grand",
+					"size": "clamp(2rem, 4vw, 3.5rem)"
+				},
+				{
+					"slug": "xx-large",
+					"name": "Display",
+					"size": "clamp(2.75rem, 6vw, 5rem)"
+				}
+			]
+		},
+		"blocks": {
+			"core/button": {
+				"border": {
+					"radius": true
+				}
+			}
+		}
+	},
+	"styles": {
+		"spacing": {
+			"blockGap": "0"
+		}
+	},
+	"customTemplates": [
+		{
+			"name": "pleine-largeur-elementor",
+			"title": "Pleine largeur (Elementor)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-no-hero",
+			"title": "Page sans hero vidéo",
+			"postTypes": [
+				"page"
+			]
+		}
+	],
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "En-tête",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Pied de page",
+			"area": "footer"
+		},
+		{
+			"name": "page-hero",
+			"title": "Hero de page (vidéo)",
+			"area": "uncategorized"
+		}
+	]
+}

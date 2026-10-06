@@ -1,0 +1,47 @@
+{
+    "pages": [
+        {
+            "slug": "accueil",
+            "title": "Accueil",
+            "excerpt": "",
+            "template": "",
+            "menu_order": 0
+        },
+        {
+            "slug": "investisseurs",
+            "title": "Investisseurs",
+            "excerpt": "Une levée de 5 000 000 XAF pour 12 mois d'opérations, et 2 à 4 co-fondateurs recherchés pour bâtir l'agence de référence de l'agent engineering en Afrique centrale.",
+            "template": "",
+            "menu_order": 1
+        },
+        {
+            "slug": "contact",
+            "title": "Contact",
+            "excerpt": "Décrivez votre besoin en quelques lignes : nous vous répondons sur WhatsApp, en français.",
+            "template": "",
+            "menu_order": 2
+        },
+        {
+            "slug": "mentions-legales",
+            "title": "Mentions légales",
+            "excerpt": "Éditeur, hébergement, données personnelles et propriété intellectuelle du site WELOOBEAI.",
+            "template": "",
+            "menu_order": 3
+        }
+    ],
+    "front_page": "accueil",
+    "options": {
+        "blogname": "WELOOBEAI",
+        "blogdescription": "WELOOBEAI, agence technologique camerounaise : services IA, agents IA sur mesure, développement logiciel et transformation digitale pour les PME, en français.",
+        "permalink_structure": "/%postname%/",
+        "timezone_string": "Africa/Douala",
+        "WPLANG": "fr_FR",
+        "blog_public": 0
+    },
+    "media": [
+        "hero-poster.jpg",
+        "hero.mp4",
+        "hero.webm",
+        "hero-mobile.mp4"
+    ]
+}

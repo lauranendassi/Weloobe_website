@@ -1,0 +1,3 @@
+JetBrains Mono (500, 700, latin) - Copyright 2020 The JetBrains Mono Project Authors.
+Licence : SIL Open Font License 1.1 - https://openfontlicense.org
+Source : https://github.com/JetBrains/JetBrainsMono (fichiers via @fontsource/jetbrains-mono)
