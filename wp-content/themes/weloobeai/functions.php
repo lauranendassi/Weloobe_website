@@ -9,10 +9,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WELOOBEAI_VERSION', '2.3.0' );
+define( 'WELOOBEAI_VERSION', '2.5.1' );
 
-// Calque nuit du hero vidéo : 88 % -> 82 % sous le texte, puis 40 % à droite (contraste AA vérifié sur la vidéo).
-define( 'WELOOBEAI_HERO_GRADIENT', 'linear-gradient(90deg,rgba(14,24,34,0.88) 0%,rgba(14,24,34,0.82) 55%,rgba(14,24,34,0.4) 100%)' );
+// XML-RPC (ancienne API, cible d'attaques par force brute) : refusé, même sans l'extension de sécurité ni le .htaccess.
+if ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {
+	status_header( 403 );
+	exit;
+}
 
 function weloobeai_setup() {
 	load_theme_textdomain( 'weloobeai', get_template_directory() . '/languages' );
@@ -29,6 +32,9 @@ function weloobeai_setup() {
 	register_block_pattern_category( 'weloobeai', array( 'label' => __( 'WELOOBEAI', 'weloobeai' ) ) );
 }
 add_action( 'after_setup_theme', 'weloobeai_setup' );
+
+// L'en-tête du thème a son propre lien « Aller au contenu » / « Skip to content » : pas de second lien ajouté par WordPress.
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_block_template_skip_link' );
 
 function weloobeai_assets() {
 	$version = WELOOBEAI_VERSION;
@@ -48,7 +54,9 @@ function weloobeai_assets() {
 add_action( 'wp_enqueue_scripts', 'weloobeai_assets' );
 
 function weloobeai_meta_description() {
-	if ( is_front_page() ) {
+	if ( 'en' === weloobeai_lang() ) {
+		$description = get_the_excerpt();
+	} elseif ( is_front_page() ) {
 		$description = get_bloginfo( 'description', 'display' );
 	} elseif ( is_page( 'investisseurs' ) ) {
 		$description = "Levée de 5 000 000 XAF pour 12 mois d'opérations : résumé exécutif, modèle économique, feuille de route et profil du fondateur de WELOOBEAI.";
@@ -85,7 +93,16 @@ function weloobeai_sanitize_settings( $input ) {
 	$output = array();
 	foreach ( $defaults as $key => $default ) {
 		$value = isset( $input[ $key ] ) ? trim( (string) $input[ $key ] ) : '';
-		$output[ $key ] = 'email' === $key ? sanitize_email( $value ) : sanitize_text_field( $value );
+		if ( '' === $value || false !== strpos( $value, '{{' ) ) {
+			$output[ $key ] = ''; // Non renseignée : masquée sur le site.
+		} elseif ( 'email' === $key ) {
+			$output[ $key ] = sanitize_email( $value );
+		} elseif ( 'whatsapp' === $key ) {
+			$output[ $key ] = preg_replace( '/[^0-9+ ]/', '', $value );
+		} else {
+			// Réseaux sociaux : adresse web http(s) uniquement (pas de « javascript: » ni d'autre protocole).
+			$output[ $key ] = esc_url_raw( $value, array( 'http', 'https' ) );
+		}
 	}
 	return $output;
 }
@@ -99,7 +116,9 @@ function weloobeai_contact_shortcode( $attributes ) {
 	$value = weloobeai_contact_value( $attributes['key'], false );
 	if ( '' === $value || false !== strpos( $value, '{{' ) ) {
 		// Coordonnée pas encore renseignée : renvoie vers la page Contact plutôt que d'afficher un repère {{…}}.
-		return sprintf( '<a href="%s">notre page Contact</a>', esc_url( home_url( '/contact/' ) ) );
+		return 'en' === weloobeai_lang()
+			? sprintf( '<a href="%s">our Contact page</a>', esc_url( weloobeai_page_url( 'en/contact' ) ) )
+			: sprintf( '<a href="%s">notre page Contact</a>', esc_url( home_url( '/contact/' ) ) );
 	}
 	$href = $value;
 	if ( 'email' === $attributes['key'] ) {
@@ -113,6 +132,12 @@ function weloobeai_contact_shortcode( $attributes ) {
 add_shortcode( 'weloobeai_contact', 'weloobeai_contact_shortcode' );
 
 function weloobeai_pre_document_title( $title ) {
+	if ( 'en' === weloobeai_lang() ) {
+		if ( is_page( 'en' ) ) {
+			return get_bloginfo( 'name' ) . ' | AI agency & digital transformation in Cameroon';
+		}
+		return ( is_page( 'investors' ) ? 'Investor brief' : get_the_title() ) . ' | ' . get_bloginfo( 'name' );
+	}
 	if ( is_front_page() ) {
 		return get_bloginfo( 'name' ) . ' | Agence IA & transformation digitale au Cameroun';
 	}
@@ -224,157 +249,114 @@ function weloobeai_create_site_pages() {
 add_action( 'after_switch_theme', 'weloobeai_create_site_pages' );
 
 /**
- * Médias du hero vidéo, retrouvés dans la médiathèque d'après leur nom de fichier.
+ * Hero d'accueil (groupe « weloobeai-hero ») : la section est nommée par son titre principal.
  */
-function weloobeai_hero_media() {
-	$find = function ( $filename ) {
-		$ids = get_posts( array(
-			'post_type' => 'attachment',
-			'post_status' => 'inherit',
-			'posts_per_page' => 1,
-			'fields' => 'ids',
-			'orderby' => 'ID',
-			'order' => 'DESC',
-			'meta_query' => array( array( 'key' => '_wp_attached_file', 'value' => '/' . $filename, 'compare' => 'LIKE' ) ),
-		) );
-		return $ids ? (int) $ids[0] : 0;
-	};
-	$video_id = $find( 'hero.mp4' );
-	$poster_id = $find( 'hero-poster.jpg' );
-	return array(
-		'video_id' => $video_id,
-		'video' => $video_id ? wp_get_attachment_url( $video_id ) : '',
-		'poster' => $poster_id ? wp_get_attachment_url( $poster_id ) : '',
-	);
-}
-
-/**
- * Variantes d'une vidéo de la médiathèque : « nom.webm » et « nom-mobile.mp4 » placées à côté de « nom.mp4 ».
- * Si la vidéo est remplacée par un fichier sans variantes, seule la vidéo choisie est utilisée.
- */
-function weloobeai_video_variants( $url ) {
-	$variants = array( 'webm' => '', 'mobile' => '' );
-	$uploads = wp_get_upload_dir();
-	if ( ! $url || 0 !== strpos( $url, $uploads['baseurl'] ) ) {
-		return $variants;
-	}
-	$relative = substr( $url, strlen( $uploads['baseurl'] ) );
-	$base = preg_replace( '/\.mp4$/i', '', $relative );
-	if ( $base === $relative ) {
-		return $variants;
-	}
-	foreach ( array( 'webm' => $base . '.webm', 'mobile' => $base . '-mobile.mp4' ) as $key => $candidate ) {
-		if ( file_exists( $uploads['basedir'] . $candidate ) ) {
-			$variants[ $key ] = $uploads['baseurl'] . $candidate;
-		}
-	}
-	return $variants;
-}
-
-/**
- * Front : les couvertures vidéo .wlb-video-hero (hero d'accueil et partie « page-hero ») ne chargent pas
- * la vidéo d'office. Le poster s'affiche tout de suite ; assets/js/video-hero.js choisit ensuite la source
- * (WebM, MP4 ou mobile) ou garde le poster seul. Le script n'est chargé que sur les pages qui en ont une.
- */
-function weloobeai_render_video_cover( $block_content, $block ) {
-	$class = $block['attrs']['className'] ?? '';
-	if ( is_admin() || ! preg_match( '/\b(wlb-video-hero|weloobeai-hero-cover)\b/', $class ) ) {
+function weloobeai_render_home_hero( $block_content, $block ) {
+	if ( is_admin() || ! preg_match( '/\bweloobeai-hero\b/', $block['attrs']['className'] ?? '' ) ) {
 		return $block_content;
 	}
 	$tags = new WP_HTML_Tag_Processor( $block_content );
 	if ( $tags->next_tag( 'section' ) ) {
-		if ( false !== strpos( $class, 'weloobeai-hero-cover' ) ) {
-			$tags->set_attribute( 'aria-labelledby', 'hero-title' );
-		}
-		$tags->set_attribute( 'data-hero-video', '' );
+		$tags->set_attribute( 'aria-labelledby', 'hero-title' );
 	}
-	$has_video = false;
-	if ( $tags->next_tag( array( 'tag_name' => 'video', 'class_name' => 'wp-block-cover__video-background' ) ) ) {
-		$src = weloobeai_current_upload_url( (string) $tags->get_attribute( 'src' ) );
-		$poster = weloobeai_current_upload_url( (string) $tags->get_attribute( 'poster' ) );
-		// Thème déplacé sur un autre site : si le fichier enregistré dans le bloc n'existe pas, on reprend la vidéo de la médiathèque.
-		if ( ! weloobeai_local_upload_exists( $src ) ) {
-			$media = weloobeai_hero_media();
-			if ( $media['video'] ) {
-				$src = $media['video'];
-				$poster = $media['poster'] ? $media['poster'] : $poster;
-			}
-		}
-		$variants = weloobeai_video_variants( $src );
-		$tags->remove_attribute( 'src' );
-		$tags->remove_attribute( 'autoplay' );
-		$tags->set_attribute( 'preload', 'metadata' );
-		$tags->set_attribute( 'aria-hidden', 'true' );
-		$tags->set_attribute( 'data-src', $src );
-		if ( $poster ) {
-			$tags->set_attribute( 'poster', $poster );
-			weloobeai_hero_poster( $poster );
-		}
-		if ( $variants['webm'] ) {
-			$tags->set_attribute( 'data-src-webm', $variants['webm'] );
-		}
-		if ( $variants['mobile'] ) {
-			$tags->set_attribute( 'data-src-mobile', $variants['mobile'] );
-		}
-		$has_video = '' !== $src;
-	}
-	$block_content = $tags->get_updated_html();
-	if ( $has_video ) {
-		wp_enqueue_script( 'weloobeai-video-hero', get_theme_file_uri( 'assets/js/video-hero.js' ), array(), WELOOBEAI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-		$button = '<button type="button" class="weloobeai-hero-toggle" data-hero-toggle hidden aria-label="Mettre la vidéo en pause">'
-			. '<svg class="weloobeai-hero-toggle__pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
-			. '<svg class="weloobeai-hero-toggle__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>'
-			. '</button>';
-		$position = strrpos( $block_content, '</section>' );
-		if ( false !== $position ) {
-			$block_content = substr_replace( $block_content, $button, $position, 0 );
-		}
-	}
-	return $block_content;
+	return $tags->get_updated_html();
 }
-add_filter( 'render_block_core/cover', 'weloobeai_render_video_cover', 10, 2 );
+add_filter( 'render_block_core/group', 'weloobeai_render_home_hero', 10, 2 );
 
 /**
- * Ramène une URL de la médiathèque enregistrée sous une autre adresse (ex. http://localhost/wordpress)
- * à l'adresse courante du site (ex. tunnel HTTPS), pour retrouver les variantes WebM et mobile.
+ * Site bilingue : les pages anglaises sont des sous-pages de la page « en » (/en/, /en/investors/…).
+ * Correspondance chemin français => chemin anglais (chemins de pages WordPress).
  */
-function weloobeai_current_upload_url( $url ) {
-	$uploads = wp_get_upload_dir();
-	$path = (string) wp_parse_url( $url, PHP_URL_PATH );
-	$base_path = (string) wp_parse_url( $uploads['baseurl'], PHP_URL_PATH );
-	if ( '' === $path || '' === $base_path || 0 !== strpos( $path, $base_path . '/' ) ) {
-		return $url;
-	}
-	return $uploads['baseurl'] . substr( $path, strlen( $base_path ) );
-}
-
-function weloobeai_local_upload_exists( $url ) {
-	$uploads = wp_get_upload_dir();
-	if ( ! $url || 0 !== strpos( $url, $uploads['baseurl'] ) ) {
-		return '' !== $url;
-	}
-	return file_exists( $uploads['basedir'] . substr( $url, strlen( $uploads['baseurl'] ) ) );
+function weloobeai_translations() {
+	return array(
+		'accueil' => 'en',
+		'investisseurs' => 'en/investors',
+		'contact' => 'en/contact',
+		'mentions-legales' => 'en/legal-notice',
+	);
 }
 
 /**
- * Mémorise le poster du premier hero vidéo rendu, pour le précharger dans le <head>
- * (dans un thème bloc, le modèle est rendu avant wp_head).
+ * Langue de la page affichée : « en » pour la page « en » et ses sous-pages, « fr » partout ailleurs.
  */
-function weloobeai_hero_poster( $url = null ) {
-	static $poster = '';
-	if ( null !== $url && '' === $poster ) {
-		$poster = $url;
+function weloobeai_lang( $post = null ) {
+	if ( null === $post ) {
+		if ( ! is_page() ) {
+			return 'fr';
+		}
+		$post = get_queried_object();
 	}
-	return $poster;
+	$post = get_post( $post );
+	if ( ! $post || 'page' !== $post->post_type ) {
+		return 'fr';
+	}
+	$path = get_page_uri( $post );
+	return ( 'en' === $path || 0 === strpos( $path, 'en/' ) ) ? 'en' : 'fr';
 }
 
-function weloobeai_preload_hero_poster() {
-	$poster = weloobeai_hero_poster();
-	if ( $poster ) {
-		printf( "<link rel=\"preload\" as=\"image\" href=\"%s\" fetchpriority=\"high\">\n", esc_url( $poster ) );
+function weloobeai_page_url( $path ) {
+	if ( 'accueil' === $path || (int) get_option( 'page_on_front' ) === (int) ( get_page_by_path( $path )->ID ?? 0 ) ) {
+		return home_url( '/' );
 	}
+	$page = get_page_by_path( $path );
+	return $page && 'publish' === $page->post_status ? get_permalink( $page ) : '';
 }
-add_action( 'wp_head', 'weloobeai_preload_hero_poster', 2 );
+
+/**
+ * Adresse de la même page dans l'autre langue (accueil de l'autre langue à défaut).
+ */
+function weloobeai_translation_url( $target = null ) {
+	$lang = weloobeai_lang();
+	$target = $target ? $target : ( 'en' === $lang ? 'fr' : 'en' );
+	$map = weloobeai_translations();
+	$path = is_page() ? get_page_uri( get_queried_object() ) : '';
+	$other = 'en' === $target ? ( $map[ $path ] ?? '' ) : (string) array_search( $path, $map, true );
+	$url = $other ? weloobeai_page_url( $other ) : '';
+	if ( '' === $url ) {
+		$url = 'en' === $target ? weloobeai_page_url( 'en' ) : home_url( '/' );
+	}
+	return $url ? $url : home_url( '/' );
+}
+
+/**
+ * Pages anglaises : attribut lang, en-tête et pied de page anglais, liens hreflang vers la traduction.
+ */
+function weloobeai_language_attributes( $output ) {
+	return 'en' === weloobeai_lang() ? preg_replace( '/lang="[^"]*"/', 'lang="en-US"', $output ) : $output;
+}
+add_filter( 'language_attributes', 'weloobeai_language_attributes' );
+
+function weloobeai_localized_template_part( $parsed_block ) {
+	if ( 'core/template-part' === ( $parsed_block['blockName'] ?? '' ) && ! is_admin() && 'en' === weloobeai_lang() ) {
+		$slug = $parsed_block['attrs']['slug'] ?? '';
+		if ( in_array( $slug, array( 'header', 'footer' ), true ) ) {
+			$parsed_block['attrs']['slug'] = $slug . '-en';
+		}
+	}
+	return $parsed_block;
+}
+add_filter( 'render_block_data', 'weloobeai_localized_template_part' );
+
+function weloobeai_hreflang_links() {
+	if ( ! is_page() ) {
+		return;
+	}
+	$map = weloobeai_translations();
+	$path = get_page_uri( get_queried_object() );
+	$fr = isset( $map[ $path ] ) ? $path : (string) array_search( $path, $map, true );
+	if ( '' === $fr ) {
+		return;
+	}
+	$urls = array( 'fr' => weloobeai_page_url( $fr ), 'en' => weloobeai_page_url( $map[ $fr ] ) );
+	if ( ! $urls['fr'] || ! $urls['en'] ) {
+		return;
+	}
+	foreach ( $urls as $lang => $url ) {
+		printf( "<link rel=\"alternate\" hreflang=\"%s\" href=\"%s\">\n", esc_attr( $lang ), esc_url( $url ) );
+	}
+	printf( "<link rel=\"alternate\" hreflang=\"x-default\" href=\"%s\">\n", esc_url( $urls['fr'] ) );
+}
+add_action( 'wp_head', 'weloobeai_hreflang_links', 2 );
 
 /**
  * Hero de page : sur une 404 ou une archive, le titre et le sous-titre ne viennent pas d'une publication.
@@ -490,15 +472,21 @@ function weloobeai_contact_href( $key, $current_href = '' ) {
 		$query = (string) wp_parse_url( html_entity_decode( $current_href ), PHP_URL_QUERY );
 		return 'https://wa.me/' . preg_replace( '/\D+/', '', $value ) . ( $query ? '?' . $query : '' );
 	}
-	return $value;
+	return esc_url_raw( $value, array( 'http', 'https' ) );
 }
 
 function weloobeai_render_contacts( $block_content ) {
-	if ( is_admin() || false === strpos( $block_content, 'data-weloobeai-contact' ) && false === strpos( $block_content, '{{' ) ) {
+	if ( is_admin() || false === strpos( $block_content, 'data-weloobeai-' ) && false === strpos( $block_content, '{{' ) ) {
 		return $block_content;
 	}
 	$tags = new WP_HTML_Tag_Processor( $block_content );
 	while ( $tags->next_tag() ) {
+		// Sélecteur de langue : lien vers la même page dans l'autre langue.
+		$lang = $tags->get_attribute( 'data-weloobeai-lang' );
+		if ( is_string( $lang ) ) {
+			$tags->set_attribute( 'href', weloobeai_translation_url( 'en' === $lang ? 'en' : 'fr' ) );
+			continue;
+		}
 		$key = $tags->get_attribute( 'data-weloobeai-contact' );
 		if ( ! is_string( $key ) ) {
 			continue;
@@ -536,6 +524,8 @@ function weloobeai_register_blocks() {
 		'window.weloobeaiEditor = ' . wp_json_encode( array(
 			'contacts' => wp_parse_args( get_option( 'weloobeai_settings', array() ), weloobeai_default_settings() ),
 			'tokens' => weloobeai_contact_tokens(),
+			// Modification du code des visuels : réservée aux comptes autorisés à publier du HTML libre (administrateurs).
+			'canEditCode' => current_user_can( 'unfiltered_html' ),
 		) ) . ';',
 		'before'
 	);
@@ -592,3 +582,25 @@ function weloobeai_block_styles() {
 	unregister_block_pattern( 'weloobeai/investors' );
 }
 add_action( 'init', 'weloobeai_block_styles', 20 );
+
+/**
+ * Liens écrits pour l'installation locale (/wordpress/…) : réécrits selon l'adresse réelle du site.
+ * En ligne, à la racine d'un domaine, « /wordpress/contact/ » devient « /contact/ » ;
+ * en local (site dans /wordpress/), rien ne change.
+ */
+function weloobeai_local_base_path() {
+	return '/wordpress/';
+}
+
+function weloobeai_rewrite_local_links( $html ) {
+	$from = weloobeai_local_base_path();
+	if ( '' === $html || false === strpos( $html, $from ) ) {
+		return $html;
+	}
+	$to = trailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) );
+	if ( $to === $from ) {
+		return $html;
+	}
+	return preg_replace( '#\b(href|src|action)=(["\'])' . preg_quote( $from, '#' ) . '#i', '$1=$2' . $to, $html );
+}
+add_filter( 'render_block', 'weloobeai_rewrite_local_links', 20 );

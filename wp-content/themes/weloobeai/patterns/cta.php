@@ -5,6 +5,10 @@
  * Categories: weloobeai
  * Viewport Width: 1440
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <!-- wp:group {"tagName":"section","className":"relative overflow-hidden bg-green text-cream wlb-section-cta","layout":{"type":"default"},"metadata":{"name":"Section : Prêt à faire travailler l'IA pour votre e…"}} -->
 <section class="wp-block-group relative overflow-hidden bg-green text-cream wlb-section-cta">

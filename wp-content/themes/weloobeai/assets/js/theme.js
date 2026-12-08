@@ -2,6 +2,37 @@
 	'use strict';
 
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	// Langue de la page (attribut lang de <html>) : textes des formulaires et format des nombres.
+	const english = 0 === String(document.documentElement.lang).toLowerCase().indexOf('en');
+	const strings = english ? {
+		hello: 'Hello WELOOBEAI,',
+		name: 'Name: ',
+		company: 'Company: ',
+		subject: 'Subject: ',
+		need: 'Need: ',
+		nameMissing: 'Please enter your name.',
+		messageShort: 'Describe your need in a few words (10 characters minimum).',
+		whatsappMissing: 'Set your WhatsApp number in Settings > Coordonnées WELOOBEAI.',
+		emailMissing: 'Set your email address in Settings > Coordonnées WELOOBEAI.',
+		emailSubject: 'Request from the WELOOBEAI website',
+		popupBlocked: 'The WhatsApp window was blocked. Allow pop-ups or use the WhatsApp link on the site.',
+		ready: 'Your message is ready in WhatsApp.',
+		locale: 'en-US'
+	} : {
+		hello: 'Bonjour WELOOBEAI,',
+		name: 'Nom : ',
+		company: 'Entreprise : ',
+		subject: 'Sujet : ',
+		need: 'Besoin : ',
+		nameMissing: 'Indiquez votre nom.',
+		messageShort: 'Décrivez votre besoin en quelques mots (10 caractères minimum).',
+		whatsappMissing: 'Configurez votre numéro WhatsApp dans Réglages > Coordonnées WELOOBEAI.',
+		emailMissing: 'Configurez votre adresse e-mail dans Réglages > Coordonnées WELOOBEAI.',
+		emailSubject: 'Demande depuis le site WELOOBEAI',
+		popupBlocked: 'La fenêtre WhatsApp a été bloquée. Autorisez les fenêtres contextuelles ou utilisez le lien WhatsApp du site.',
+		ready: 'Votre message est prêt dans WhatsApp.',
+		locale: 'fr-FR'
+	};
 
 	function initLocalPaths() {
 		const settings = window.weloobeaiSettings || {};
@@ -19,6 +50,51 @@
 		});
 	}
 
+	// Menu mobile : reprend les liens du menu principal, le bouton et le texte de l'en-tête,
+	// modifiables dans l'éditeur (Apparence > Éditeur > Compositions > En-tête).
+	function initMenuMirror() {
+		const root = document.querySelector('[data-mobile-menu]');
+		if (!root) {
+			return;
+		}
+		const list = root.querySelector('[data-menu-links]');
+		const intro = root.querySelector('[data-menu-intro]');
+		const cta = root.querySelector('[data-menu-cta]');
+		const source = document.querySelector('.wlb-main-nav');
+		if (list && source) {
+			source.querySelectorAll('a[href]').forEach(function (link) {
+				const item = document.createElement('li');
+				const copy = document.createElement('a');
+				copy.href = link.getAttribute('href');
+				copy.textContent = link.textContent.trim();
+				if (link.target) {
+					copy.target = link.target;
+					copy.rel = link.rel || 'noopener noreferrer';
+				}
+				copy.className = 'flex items-center gap-3 border-b border-night-line py-3.5 font-display text-2xl font-bold text-cream transition-colors hover:text-gold';
+				item.appendChild(copy);
+				list.appendChild(item);
+			});
+		}
+		const introSource = document.querySelector('.wlb-menu-intro');
+		if (intro) {
+			if (introSource && introSource.textContent.trim()) {
+				intro.textContent = introSource.textContent.trim();
+			} else {
+				intro.remove();
+			}
+		}
+		const ctaSource = document.querySelector('.wlb-header-cta a[href]');
+		if (cta) {
+			if (ctaSource) {
+				cta.href = ctaSource.getAttribute('href');
+				cta.textContent = ctaSource.textContent.trim();
+			} else {
+				cta.remove();
+			}
+		}
+	}
+
 	function initHeader() {
 		const header = document.querySelector('.reference-header');
 		const sentinel = document.createElement('span');
@@ -31,7 +107,7 @@
 		sentinel.style.cssText = 'position:absolute;top:24px;left:0;width:1px;height:1px;pointer-events:none;';
 		document.body.prepend(sentinel);
 
-		const desktopLinks = Array.from(header.querySelectorAll('nav[aria-label="Navigation principale"] a[href]'));
+		const desktopLinks = Array.from(header.querySelectorAll('nav a[href]'));
 		const mobileLinks = Array.from(document.querySelectorAll('[data-mobile-menu] nav a[href]'));
 		const toggle = header.querySelector('[data-menu-toggle]');
 		const logo = header.querySelector('a.shrink-0 > svg');
@@ -316,8 +392,10 @@
 				if (!digits) return;
 				const oldUrl = new URL(link.href, window.location.origin);
 				link.href = 'https://wa.me/' + digits + oldUrl.search;
-			} else {
+			} else if (/^https?:\/\//i.test(value)) {
 				link.href = value;
+			} else {
+				link.removeAttribute('href');
 			}
 		});
 	}
@@ -352,12 +430,12 @@
 				const name = form.querySelector('#contact-name');
 				const message = form.querySelector('#contact-message');
 				if (!name.value.trim()) {
-					status.textContent = 'Indiquez votre nom.';
+					status.textContent = strings.nameMissing;
 					name.focus();
 					return false;
 				}
 				if (message.value.trim().length < 10) {
-					status.textContent = 'Décrivez votre besoin en quelques mots (10 caractères minimum).';
+					status.textContent = strings.messageShort;
 					message.focus();
 					return false;
 				}
@@ -370,7 +448,7 @@
 				const company = form.querySelector('#contact-company').value.trim();
 				const subject = form.querySelector('#contact-subject').value;
 				const details = form.querySelector('#contact-message').value.trim();
-				return ['Bonjour WELOOBEAI,', '', 'Nom : ' + name, company ? 'Entreprise : ' + company : '', 'Sujet : ' + subject, '', details].filter(function (line, index, all) {
+				return [strings.hello, '', strings.name + name, company ? strings.company + company : '', strings.subject + subject, '', details].filter(function (line, index, all) {
 					return '' !== line || '' !== all[index - 1];
 				}).join('\n');
 			}
@@ -381,7 +459,7 @@
 				const contacts = window.weloobeaiSettings && window.weloobeaiSettings.contacts || {};
 				const digits = String(contacts.whatsapp || '').replace(/\D/g, '');
 				if (!digits) {
-					status.textContent = 'Configurez votre numéro WhatsApp dans Réglages > Coordonnées WELOOBEAI.';
+					status.textContent = strings.whatsappMissing;
 					return;
 				}
 				window.open('https://wa.me/' + digits + '?text=' + encodeURIComponent(buildMessage()), '_blank', 'noopener,noreferrer');
@@ -393,10 +471,10 @@
 					if (!valuesAreValid()) return;
 					const contacts = window.weloobeaiSettings && window.weloobeaiSettings.contacts || {};
 					if (!contacts.email || String(contacts.email).includes('{{')) {
-						status.textContent = 'Configurez votre adresse e-mail dans Réglages > Coordonnées WELOOBEAI.';
+						status.textContent = strings.emailMissing;
 						return;
 					}
-					window.location.href = 'mailto:' + contacts.email + '?subject=' + encodeURIComponent('Demande depuis le site WELOOBEAI') + '&body=' + encodeURIComponent(buildMessage());
+					window.location.href = 'mailto:' + contacts.email + '?subject=' + encodeURIComponent(strings.emailSubject) + '&body=' + encodeURIComponent(buildMessage());
 				});
 			}
 		});
@@ -429,7 +507,7 @@
 	function initCounters() {
 		// Chiffres saisis dans l'éditeur (classe wlb-count) : valeur, préfixe et suffixe lus dans le texte.
 		document.querySelectorAll('.wlb-count:not([data-count])').forEach(function (element) {
-			const match = element.textContent.trim().match(/^([^0-9]*)([0-9](?:[0-9.\s  ]*[0-9])?)(.*)$/);
+			const match = element.textContent.trim().match(/^([^0-9]*)([0-9](?:[0-9.,\s  ]*[0-9])?)(.*)$/);
 			if (!match) {
 				return;
 			}
@@ -443,7 +521,7 @@
 			return;
 		}
 
-		const format = new Intl.NumberFormat('fr-FR');
+		const format = new Intl.NumberFormat(strings.locale);
 		const observer = new IntersectionObserver(function (entries) {
 			entries.forEach(function (entry) {
 				if (!entry.isIntersecting) {
@@ -488,26 +566,26 @@
 				const phone = String(window.weloobeaiSettings && window.weloobeaiSettings.whatsapp || '').replace(/\D/g, '');
 
 				if (!phone) {
-					status.textContent = 'Le numéro WhatsApp doit être configuré dans Réglages > Coordonnées WELOOBEAI.';
+					status.textContent = strings.whatsappMissing;
 					return;
 				}
 
 				const fields = new FormData(form);
 				const message = [
-					'Bonjour WELOOBEAI,',
-					'Nom : ' + fields.get('name'),
-					'Entreprise : ' + fields.get('company'),
-					'Besoin : ' + fields.get('need')
+					strings.hello,
+					strings.name + fields.get('name'),
+					strings.company + fields.get('company'),
+					strings.need + fields.get('need')
 				].join('\n');
 				const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
 				const opened = window.open(url, '_blank', 'noopener,noreferrer');
 
 				if (!opened) {
-					status.textContent = 'La fenêtre WhatsApp a été bloquée. Autorisez les fenêtres contextuelles ou utilisez le lien WhatsApp du site.';
+					status.textContent = strings.popupBlocked;
 					return;
 				}
 
-				status.textContent = 'Votre message est prêt dans WhatsApp.';
+				status.textContent = strings.ready;
 			});
 		});
 	}
@@ -518,7 +596,7 @@
 			return;
 		}
 		const cards = Array.from(document.querySelectorAll('main .rounded-2xl[class*="border"], main li.rounded-2xl')).filter(function (card) {
-			return !card.closest('[data-hero-video]') && card.offsetWidth > 200;
+			return !card.closest('.wlb-hero') && card.offsetWidth > 200;
 		});
 		cards.forEach(function (card) {
 			card.classList.add('wlb-spot');
@@ -532,6 +610,7 @@
 
 	function init() {
 		initLocalPaths();
+		initMenuMirror();
 		initSpotlightCards();
 		initContactSettings();
 		initCustomLogo();

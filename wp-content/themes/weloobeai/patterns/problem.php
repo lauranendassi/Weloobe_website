@@ -5,6 +5,10 @@
  * Categories: weloobeai
  * Viewport Width: 1440
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <!-- wp:group {"tagName":"section","className":"on-light bg-cream py-20 md:py-28","layout":{"type":"default"},"metadata":{"name":"Section : 443 524 PME laissées pour compte"}} -->
 <section class="wp-block-group on-light bg-cream py-20 md:py-28">

@@ -5,6 +5,10 @@
  * Categories: weloobeai
  * Viewport Width: 1440
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <!-- wp:group {"tagName":"section","className":"section section-light investor-page","layout":{"type":"default"}} -->
 <section class="wp-block-group section section-light investor-page">

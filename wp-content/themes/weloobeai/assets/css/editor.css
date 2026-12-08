@@ -61,3 +61,54 @@
 html {
 	scroll-behavior: auto !important;
 }
+
+/* En-tête : dans l'éditeur, le menu principal reste visible quelle que soit la largeur, l'en-tête n'est pas fixe. */
+.editor-styles-wrapper .reference-header {
+	position: relative;
+	background-color: var(--color-night, #0e1822);
+}
+
+.editor-styles-wrapper .reference-header .wlb-main-nav {
+	display: block;
+}
+
+.editor-styles-wrapper .wlb-menu-intro {
+	margin: 0 auto;
+	padding: 8px 24px 16px;
+	max-width: 1280px;
+	color: #a3afbc;
+	font-size: 14px;
+}
+
+.editor-styles-wrapper .wlb-menu-intro::before {
+	content: "Menu mobile : ";
+	font-weight: 700;
+}
+
+/* Le panneau du menu mobile (reprise automatique du menu principal) n'est pas affiché dans l'éditeur. */
+.editor-styles-wrapper [data-mobile-menu] {
+	display: none !important;
+}
+
+/* Visuel WELOOBEAI en mode « Modifier » : zone de code lisible. */
+.wlb-visuel.wlb-visuel--code {
+	display: block;
+	margin: 12px auto;
+	max-width: 1280px;
+}
+
+.wlb-visuel__code,
+.wlb-visuel__code.block-editor-plain-text {
+	display: block;
+	width: 100%;
+	min-height: 160px;
+	padding: 12px;
+	border: 1px solid #d4a84b;
+	border-radius: 8px;
+	background: #0b131b;
+	color: #f3f1ec;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	line-height: 1.5;
+	white-space: pre-wrap;
+}

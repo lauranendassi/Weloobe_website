@@ -1,6 +1,6 @@
 <?php
 /**
- * Exporte le contenu du site WELOOBEAI vers le dossier contenu/ (pages + réglages publics).
+ * Exporte le contenu du site WELOOBEAI vers le dossier contenu/ (pages françaises et anglaises + réglages publics).
  * Aucun compte, mot de passe ni coordonnée n'est exporté.
  *
  * Usage (depuis la racine WordPress) :
@@ -12,28 +12,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $dir = ABSPATH . 'contenu/pages/';
-if ( ! is_dir( $dir ) ) {
-	wp_mkdir_p( $dir );
-}
 
-$slugs = array( 'accueil', 'investisseurs', 'contact', 'mentions-legales' );
+// Chemins des pages : français, puis anglais (la page « en » avant ses sous-pages).
+$paths = array( 'accueil', 'investisseurs', 'contact', 'mentions-legales', 'en', 'en/investors', 'en/contact', 'en/legal-notice' );
 $index = array();
 
-foreach ( $slugs as $order => $slug ) {
-	$page = get_page_by_path( $slug, OBJECT, 'page' );
+foreach ( $paths as $order => $path ) {
+	$page = get_page_by_path( $path, OBJECT, 'page' );
 	if ( ! $page ) {
-		WP_CLI::warning( "Page introuvable : $slug" );
+		WP_CLI::warning( "Page introuvable : $path" );
 		continue;
 	}
-	file_put_contents( $dir . $slug . '.html', $page->post_content );
+	wp_mkdir_p( dirname( $dir . $path . '.html' ) );
+	file_put_contents( $dir . $path . '.html', $page->post_content );
 	$index[] = array(
-		'slug' => $slug,
+		'path' => $path,
 		'title' => $page->post_title,
 		'excerpt' => $page->post_excerpt,
 		'template' => get_page_template_slug( $page ),
 		'menu_order' => $order,
 	);
-	WP_CLI::log( "Page exportée : $slug" );
+	WP_CLI::log( "Page exportée : $path" );
 }
 
 $site = array(
@@ -47,7 +46,6 @@ $site = array(
 		'WPLANG' => get_option( 'WPLANG' ),
 		'blog_public' => (int) get_option( 'blog_public' ),
 	),
-	'media' => array( 'hero-poster.jpg', 'hero.mp4', 'hero.webm', 'hero-mobile.mp4' ),
 );
 
 file_put_contents( ABSPATH . 'contenu/site.json', wp_json_encode( $site, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "\n" );

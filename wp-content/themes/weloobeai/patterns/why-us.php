@@ -5,6 +5,10 @@
  * Categories: weloobeai
  * Viewport Width: 1440
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <!-- wp:group {"tagName":"section","className":"overflow-hidden bg-night py-20 text-cream md:py-28","layout":{"type":"default"},"metadata":{"name":"Section : Pourquoi WELOOBEAI"}} -->
 <section class="wp-block-group overflow-hidden bg-night py-20 text-cream md:py-28">

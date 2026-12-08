@@ -2,8 +2,8 @@
 
 Site vitrine WordPress de WELOOBEAI, agence technologique camerounaise (services IA, agents IA sur mesure, développement logiciel, transformation digitale pour les PME).
 
-- Thème bloc sur mesure **« weloobeai »**, thème sombre « tech », vidéo de fond en boucle.
-- Pages : Accueil, Investisseurs, Contact, Mentions légales.
+- Thème bloc sur mesure **« weloobeai »**, thème sombre « tech », heros sur fond fixe (aucune vidéo).
+- Site **bilingue** : français à la racine (`/`, `/investisseurs/`, `/contact/`, `/mentions-legales/`), anglais sous `/en/` (`/en/`, `/en/investors/`, `/en/contact/`, `/en/legal-notice/`). Sélecteur FR / EN dans l'en-tête, qui mène à la même page dans l'autre langue.
 - Pages construites en **blocs WordPress natifs** : les textes se modifient directement dans l'éditeur.
 
 ## Contenu du dépôt
@@ -12,7 +12,7 @@ Site vitrine WordPress de WELOOBEAI, agence technologique camerounaise (services
 |---|---|
 | `wp-content/themes/weloobeai/` | Le thème : design, modèles, sections (compositions), scripts, polices |
 | `wp-content/mu-plugins/weloobeai-adresse-dynamique.php` | Adapte les adresses du site quand il est partagé par un tunnel |
-| `wp-content/uploads/2026/10/` | Vidéos et image du hero (`hero.mp4`, `hero.webm`, `hero-mobile.mp4`, `hero-poster.jpg`) |
+| `wp-content/mu-plugins/weloobeai-securite.php` | Durcissement : XML-RPC coupé, comptes non énumérables, en-têtes de sécurité, éditeur de fichiers désactivé |
 | `contenu/` | Export du contenu des pages et des réglages publics, avec les scripts d'export et de restauration |
 | `outils/` | Scripts de partage par tunnel Cloudflare, extraits de configuration Apache et `wp-config.php` |
 | `Site-Weloobe/` | Projet de référence Next.js d'où vient le design (sources seulement) |
@@ -34,7 +34,7 @@ Site vitrine WordPress de WELOOBEAI, agence technologique camerounaise (services
    git checkout -f -t origin/main
    ```
 
-5. Reconstruire le site (thème, médias, pages, page d'accueil, réglages) avec [WP-CLI](https://wp-cli.org/fr/) :
+5. Reconstruire le site (thème, pages françaises et anglaises, page d'accueil, réglages) avec [WP-CLI](https://wp-cli.org/fr/) :
 
    ```powershell
    php -d extension=gd wp-cli.phar eval-file contenu/restaurer-contenu.php
@@ -49,9 +49,11 @@ Le site est alors identique à l'original. Les adresses enregistrées `http://lo
 
 Les pages sont en **blocs WordPress natifs** : on clique sur un texte pour le modifier. L'éditeur affiche la page exactement comme le site.
 
-- **Accueil** : Pages > Accueil > Modifier. Toutes les sections de l'accueil sont dans cette page, la vidéo du hero est le premier bloc (Couverture).
+- **Accueil** : Pages > Accueil > Modifier. Toutes les sections de l'accueil sont dans cette page, le hero est le premier bloc (groupe « Hero »).
 - **Investisseurs, Contact, Mentions légales** : Pages > (la page) > Modifier.
+- **En-tête et menu** : Apparence > Éditeur > Compositions > Parties de modèle > En-tête. Les liens du menu (« Menu principal »), le bouton « Parlons de votre projet » et le « Texte du menu mobile » se modifient comme du texte ; Entrée à la fin d'un lien ajoute une entrée de menu. Le menu mobile reprend automatiquement ces liens, ce bouton et ce texte.
 - **Pied de page** : Apparence > Éditeur > Compositions > Parties de modèle > Pied de page.
+- **Version anglaise** : pages « Home » (adresse `en`) et ses sous-pages « Investors », « Contact », « Legal notice ». En-tête et pied de page anglais : parties de modèle « En-tête (anglais) » et « Pied de page (anglais) ». Une modification faite en français est à reporter dans la page anglaise correspondante. Une nouvelle page anglaise se crée comme sous-page de « Home », avec le modèle « Page à sections » ; pour qu'elle soit reliée à sa version française par le sélecteur de langue, ajouter la paire dans `weloobeai_translations()` (`functions.php`).
 - **Se repérer** : vue en liste (icône ☰ en haut à gauche). Les blocs sont nommés : « Section : Des tarifs pensés pour les PME », « Carte : Starter », « Visuel : Onglets des tarifs »… Les conteneurs « Mise en page » et « Grille » sont verrouillés pour ne pas casser la mise en page par erreur.
 - **Textes, titres, listes** : cliquer et taper. Entrée à la fin d'un élément de liste ajoute un élément identique aux autres.
 - **Ajouter un bloc** : Entrée à la fin d'un paragraphe, puis « / » et le nom du bloc (Titre, Paragraphe, Liste, Boutons…). Un bloc ajouté prend automatiquement le style du site.
@@ -60,19 +62,12 @@ Les pages sont en **blocs WordPress natifs** : on clique sur un texte pour le mo
 - **Dupliquer une carte** (service, offre, agent) : sélectionner « Carte : … » dans la vue en liste, puis ⋮ > Dupliquer.
 - **Tarifs** : dans l'éditeur, les trois onglets sont affichés l'un sous l'autre ; sur le site, un seul à la fois.
 - **Chiffres animés** (443 524…) : modifier simplement le nombre.
-- **Visuels WELOOBEAI** (téléphone WhatsApp, aperçus des agents, graphiques, onglets, formulaire, bandeau des technologies, en-tête et menu) : affichés comme sur le site, sans code ; ils ne se modifient pas dans l'éditeur (déplacer ou supprimer reste possible). Avancé : ⋮ > Transformer en > HTML personnalisé.
+- **Visuels WELOOBEAI** (téléphone WhatsApp, aperçus des agents, graphiques, onglets, formulaire, bandeau des technologies, logo, sélecteur de langue) : affichés comme sur le site. Pour changer leurs textes, liens ou illustrations : sélectionner le visuel, bouton **Modifier** de la barre d'outils (code HTML), puis **Aperçu**. Réservé aux administrateurs. Leur nom dans la vue en liste se change dans le panneau de droite.
 - **Titre et sous-titre du hero d'une page** : titre de la page et **extrait** (panneau de droite > Extrait).
-- **Page sans vidéo** : panneau de droite > Modèle > « Page sans hero vidéo ».
+- **Page sans hero** : panneau de droite > Modèle > « Page sans hero ».
 - **Ne pas utiliser « Modifier avec Elementor »** sur ces pages : Elementor remplacerait tout leur contenu (le bouton y est masqué). Elementor sert aux **nouvelles** pages, avec le modèle « Pleine largeur (Elementor) ».
 
 Chaque enregistrement crée une révision (Page > Révisions) pour revenir en arrière.
-
-### Changer la vidéo du hero
-
-Remplacer la vidéo une fois dans le bloc Couverture de la page Accueil, et une fois dans la partie de modèle **« Hero de page (vidéo) »** (Apparence > Éditeur > Parties de modèle), avec le même fichier.
-
-- MP4 H.264, 1920 x 1080, 24 images/s, sans son, 5 à 10 s en boucle, 3 Mo maximum ; image de repli JPG 1920 x 1080 de moins de 150 Ko.
-- Variantes facultatives téléversées dans le même envoi : `nom.webm` et `nom-mobile.mp4` (1280 x 720) ; le thème les détecte d'après leur nom.
 
 ## Travailler avec Git
 
@@ -100,5 +95,12 @@ Les noms, prospects, numéro de ticket et montants affichés dans les aperçus d
 ## À remplacer avant la mise en ligne
 
 - Logo définitif (actuellement en SVG dans l'en-tête et le pied de page) et icône du site (Réglages > Général).
-- Photo du fondateur (initiales « HD » dans la section Équipe), idéalement 800 x 1000 px.
+- Photo du fondateur (initiales « HD » dans la section « Le fondateur » de la page Investisseurs, en français et en anglais), idéalement 800 x 1000 px.
 - Coordonnées (Réglages > Coordonnées WELOOBEAI) et mentions légales (champs « à compléter »).
+
+## Sécurité
+
+- `wp-content/mu-plugins/weloobeai-securite.php` (toujours actif) : XML-RPC coupé, liste des comptes (`/wp-json/wp/v2/users`, `?author=1`) masquée aux visiteurs, en-têtes de sécurité, version de WordPress masquée, message de connexion neutre, éditeur de fichiers de l'administration désactivé.
+- `contenu/.htaccess` et `outils/.htaccess` : ces dossiers ne sont jamais servis par le web.
+- `outils/apache/wordpress-securite.htaccess` : à placer en tête du `.htaccess` de WordPress (fichiers sensibles bloqués, PHP du thème non exécutable directement). Dans `wp-content/uploads/`, un `.htaccess` interdit l'exécution de scripts (`Require all denied` sur les fichiers `.php`, `.phtml`…).
+- À faire à la main : ne pas garder un administrateur nommé « admin » (créer un administrateur au nom moins prévisible, puis supprimer l’ancien en lui attribuant les contenus), mot de passe fort, mises à jour de WordPress et d'Elementor.

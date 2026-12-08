@@ -1,8 +1,8 @@
 <?php
 /**
  * Reconstruit le site WELOOBEAI à partir du dossier contenu/ :
- * thème activé, médias du hero enregistrés, pages créées ou mises à jour, page d'accueil et réglages.
- * Peut être relancé sans risque : les pages existantes (même identifiant d'URL) sont mises à jour.
+ * thème activé, pages françaises et anglaises créées ou mises à jour, page d'accueil et réglages.
+ * Peut être relancé sans risque : les pages existantes (même chemin d'URL) sont mises à jour.
  *
  * Usage (depuis la racine WordPress) :
  *   php wp-cli.phar eval-file contenu/restaurer-contenu.php
@@ -11,8 +11,6 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( "À lancer avec WP-CLI : php wp-cli.phar eval-file contenu/restaurer-contenu.php\n" );
 }
-
-require_once ABSPATH . 'wp-admin/includes/image.php';
 
 $site = json_decode( (string) file_get_contents( ABSPATH . 'contenu/site.json' ), true );
 if ( ! is_array( $site ) ) {
@@ -25,37 +23,30 @@ if ( 'weloobeai' !== get_stylesheet() ) {
 	WP_CLI::log( 'Thème WELOOBEAI activé.' );
 }
 
-// 2. Médias du hero : fichiers déjà présents dans wp-content/uploads/2026/10/, enregistrés dans la médiathèque.
-$uploads = wp_get_upload_dir();
-foreach ( $site['media'] as $file ) {
-	$relative = '2026/10/' . $file;
-	$path = $uploads['basedir'] . '/' . $relative;
-	if ( ! file_exists( $path ) ) {
-		WP_CLI::warning( "Fichier manquant : wp-content/uploads/$relative" );
-		continue;
+// 2. Anciens médias du hero vidéo (versions précédentes du site) : retirés de la médiathèque et du disque.
+foreach ( array( 'hero.mp4', 'hero.webm', 'hero-mobile.mp4', 'hero-poster.jpg' ) as $file ) {
+	$ids = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'fields' => 'ids', 'posts_per_page' => -1, 'meta_key' => '_wp_attached_file', 'meta_value' => '2026/10/' . $file ) );
+	foreach ( $ids as $id ) {
+		wp_delete_attachment( $id, true );
+		WP_CLI::log( "Média retiré : $file" );
 	}
-	$existing = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'fields' => 'ids', 'meta_key' => '_wp_attached_file', 'meta_value' => $relative ) );
-	if ( $existing ) {
-		continue;
-	}
-	$type = wp_check_filetype( $file );
-	$id = wp_insert_attachment( array(
-		'post_mime_type' => $type['type'],
-		'post_title' => 'WELOOBEAI ' . preg_replace( '/\.[^.]+$/', '', $file ),
-		'post_status' => 'inherit',
-	), $path );
-	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $path ) );
-	WP_CLI::log( "Média enregistré : $file" );
 }
 
-// 3. Pages
+// 3. Pages (les pages parentes, comme « en », sont listées avant leurs sous-pages)
 foreach ( $site['pages'] as $page ) {
-	$content = (string) file_get_contents( ABSPATH . 'contenu/pages/' . $page['slug'] . '.html' );
-	$existing = get_page_by_path( $page['slug'], OBJECT, 'page' );
+	$path = $page['path'];
+	$content = (string) file_get_contents( ABSPATH . 'contenu/pages/' . $path . '.html' );
+	$existing = get_page_by_path( $path, OBJECT, 'page' );
+	$parent = 0;
+	if ( false !== strpos( $path, '/' ) ) {
+		$parent_page = get_page_by_path( dirname( $path ), OBJECT, 'page' );
+		$parent = $parent_page ? $parent_page->ID : 0;
+	}
 	$data = array(
 		'post_type' => 'page',
 		'post_status' => 'publish',
-		'post_name' => $page['slug'],
+		'post_name' => basename( $path ),
+		'post_parent' => $parent,
 		'post_title' => $page['title'],
 		'post_excerpt' => $page['excerpt'],
 		'post_content' => wp_slash( $content ),
@@ -66,11 +57,11 @@ foreach ( $site['pages'] as $page ) {
 	}
 	$id = wp_insert_post( $data, true );
 	if ( is_wp_error( $id ) ) {
-		WP_CLI::warning( $page['slug'] . ' : ' . $id->get_error_message() );
+		WP_CLI::warning( $path . ' : ' . $id->get_error_message() );
 		continue;
 	}
 	update_post_meta( $id, '_wp_page_template', $page['template'] ? $page['template'] : 'default' );
-	WP_CLI::log( ( $existing ? 'Page mise à jour : ' : 'Page créée : ' ) . $page['slug'] );
+	WP_CLI::log( ( $existing ? 'Page mise à jour : ' : 'Page créée : ' ) . $path );
 }
 
 // 4. Page d'accueil et réglages

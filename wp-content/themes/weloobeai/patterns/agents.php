@@ -5,6 +5,10 @@
  * Categories: weloobeai
  * Viewport Width: 1440
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <!-- wp:group {"tagName":"section","className":"bg-night py-20 text-cream md:py-28","anchor":"agents","layout":{"type":"default"},"metadata":{"name":"Section : Un agent IA comprend, décide et agit. 24…"}} -->
 <section class="wp-block-group bg-night py-20 text-cream md:py-28" id="agents">

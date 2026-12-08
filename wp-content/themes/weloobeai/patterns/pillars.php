@@ -5,6 +5,10 @@
  * Categories: weloobeai
  * Viewport Width: 1440
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <!-- wp:group {"tagName":"section","className":"on-light bg-paper py-20 md:py-28","anchor":"services","layout":{"type":"default"},"metadata":{"name":"Section : Quatre piliers, une seule promesse"}} -->
 <section class="wp-block-group on-light bg-paper py-20 md:py-28" id="services">

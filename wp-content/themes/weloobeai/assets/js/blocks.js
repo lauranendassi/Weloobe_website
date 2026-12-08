@@ -1,17 +1,18 @@
 /**
  * Bloc « Visuel WELOOBEAI » (éditeur) : affiche un élément décoratif tel qu'il apparaît sur le site
  * (téléphone WhatsApp, aperçus des agents, graphiques, formulaire, onglets…), sans montrer de code.
- * Le contenu n'est pas modifiable ici ; le bloc peut être déplacé, dupliqué, supprimé
- * ou converti en « HTML personnalisé » pour les utilisateurs avancés.
+ * Bouton « Modifier » de la barre d'outils : le contenu (textes, liens, illustration) se modifie en HTML,
+ * « Aperçu » réaffiche le rendu. Le bloc peut aussi être déplacé, dupliqué ou supprimé.
  */
 ( function ( wp, settings ) {
 	'use strict';
 
 	const el = wp.element.createElement;
 	const { registerBlockType, createBlock } = wp.blocks;
-	const { useBlockProps, InspectorControls } = wp.blockEditor;
-	const { PanelBody, Notice } = wp.components;
-	const { useMemo } = wp.element;
+	const { useBlockProps, InspectorControls, BlockControls, PlainText } = wp.blockEditor;
+	const { PanelBody, Notice, TextControl, ToolbarGroup, ToolbarButton } = wp.components;
+	const { useMemo, useState } = wp.element;
+	const canEditCode = !! ( settings && settings.canEditCode );
 	const contacts = ( settings && settings.contacts ) || {};
 
 	function isSet( key ) {
@@ -37,7 +38,7 @@
 	registerBlockType( 'weloobeai/visuel', {
 		apiVersion: 3,
 		title: 'Visuel WELOOBEAI',
-		description: 'Élément visuel du design (illustration, aperçu, formulaire, onglets). Il s’affiche comme sur le site ; son contenu se modifie dans les fichiers du thème.',
+		description: 'Élément visuel du design (illustration, aperçu, formulaire, onglets). Il s’affiche comme sur le site ; son contenu se modifie avec le bouton « Modifier » de la barre d’outils.',
 		category: 'design',
 		icon: 'format-image',
 		attributes: {
@@ -73,24 +74,56 @@
 			const html = useMemo( function () {
 				return prepare( props.attributes.content );
 			}, [ props.attributes.content ] );
-			const blockProps = useBlockProps( { className: 'wlb-visuel' } );
+			const [ editing, setEditing ] = useState( false );
+			const blockProps = useBlockProps( { className: editing ? 'wlb-visuel wlb-visuel--code' : 'wlb-visuel' } );
+			const setAttributes = props.setAttributes;
 			return el(
 				wp.element.Fragment,
 				null,
+				canEditCode && el(
+					BlockControls,
+					null,
+					el(
+						ToolbarGroup,
+						null,
+						el( ToolbarButton, { isPressed: editing, onClick: function () { setEditing( true ); } }, 'Modifier' ),
+						el( ToolbarButton, { isPressed: ! editing, onClick: function () { setEditing( false ); } }, 'Aperçu' )
+					)
+				),
 				el(
 					InspectorControls,
 					null,
 					el(
 						PanelBody,
 						{ title: 'Visuel du design', initialOpen: true },
+						el( TextControl, {
+							label: 'Nom dans la vue en liste',
+							value: props.attributes.label,
+							onChange: function ( value ) { setAttributes( { label: value } ); },
+							__nextHasNoMarginBottom: true,
+							__next40pxDefaultSize: true,
+						} ),
 						el(
 							Notice,
 							{ status: 'info', isDismissible: false },
-							'Ce visuel s’affiche exactement comme sur le site. Les coordonnées (e-mail, WhatsApp, réseaux) se règlent dans Réglages > Coordonnées WELOOBEAI. Pour modifier son code, menu ⋮ > Transformer en > HTML personnalisé.'
+							canEditCode
+								? 'Ce visuel s’affiche comme sur le site. Pour changer ses textes, liens ou illustrations : bouton « Modifier » de la barre d’outils, puis « Aperçu ». Les coordonnées (e-mail, WhatsApp, réseaux) se règlent dans Réglages > Coordonnées WELOOBEAI.'
+								: 'Ce visuel s’affiche comme sur le site. Seul un administrateur peut modifier son contenu. Les coordonnées se règlent dans Réglages > Coordonnées WELOOBEAI.'
 						)
 					)
 				),
-				el( 'div', Object.assign( {}, blockProps, { dangerouslySetInnerHTML: { __html: html } } ) )
+				editing
+					? el(
+						'div',
+						blockProps,
+						el( PlainText, {
+							className: 'wlb-visuel__code',
+							value: props.attributes.content,
+							onChange: function ( value ) { setAttributes( { content: value } ); },
+							'aria-label': 'Code HTML du visuel',
+						} )
+					)
+					: el( 'div', Object.assign( {}, blockProps, { dangerouslySetInnerHTML: { __html: html } } ) )
 			);
 		},
 		save: function () {

@@ -5,6 +5,10 @@
  * Categories: weloobeai
  * Viewport Width: 1440
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <!-- wp:group {"tagName":"section","className":"on-light py-20 md:py-28 bg-cream","layout":{"type":"default"},"metadata":{"name":"Section : Notre feuille de route sur 5 ans"}} -->
 <section class="wp-block-group on-light py-20 md:py-28 bg-cream">

@@ -1,0 +1,22 @@
+# BEGIN WELOOBEAI securite
+# À placer en tête de C:\xampp\htdocs\wordpress\.htaccess (avant « # BEGIN WordPress »).
+Options -Indexes
+
+# Fichiers sensibles de WordPress : jamais servis.
+<FilesMatch "^(wp-config\.php|wp-config-sample\.php|xmlrpc\.php|readme\.html|license\.txt|wp-cli\.phar|wp\.bat|skills-lock\.json)$">
+	Require all denied
+</FilesMatch>
+<FilesMatch "(?i)\.(bak|sql|log|md|phar|bat|ps1|sh|ini|json\.lock)$">
+	Require all denied
+</FilesMatch>
+
+# Code PHP du thème et des extensions obligatoires : jamais exécuté directement.
+RedirectMatch 404 "(?i)^/wordpress/wp-content/(themes/weloobeai|mu-plugins)/.*\.php$"
+
+<IfModule mod_headers.c>
+	Header always unset X-Powered-By
+	Header setifempty X-Content-Type-Options "nosniff"
+	Header setifempty Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+# END WELOOBEAI securite
+

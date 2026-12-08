@@ -12,7 +12,7 @@
 !/outils/
 !/Site-Weloobe/
 
-# Thème, mu-plugin et médias du hero
+# Thème et mu-plugin
 !/wp-content/
 /wp-content/*
 !/wp-content/themes/
@@ -21,16 +21,7 @@
 !/wp-content/mu-plugins/
 /wp-content/mu-plugins/*
 !/wp-content/mu-plugins/weloobeai-adresse-dynamique.php
-!/wp-content/uploads/
-/wp-content/uploads/*
-!/wp-content/uploads/2026/
-/wp-content/uploads/2026/*
-!/wp-content/uploads/2026/10/
-/wp-content/uploads/2026/10/*
-!/wp-content/uploads/2026/10/hero.mp4
-!/wp-content/uploads/2026/10/hero.webm
-!/wp-content/uploads/2026/10/hero-mobile.mp4
-!/wp-content/uploads/2026/10/hero-poster.jpg
+!/wp-content/mu-plugins/weloobeai-securite.php
 
 # Projet de référence Next.js : sources seulement
 /Site-Weloobe/node_modules/

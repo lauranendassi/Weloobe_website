@@ -1,32 +1,60 @@
 {
     "pages": [
         {
-            "slug": "accueil",
+            "path": "accueil",
             "title": "Accueil",
             "excerpt": "",
             "template": "",
             "menu_order": 0
         },
         {
-            "slug": "investisseurs",
+            "path": "investisseurs",
             "title": "Investisseurs",
             "excerpt": "Une levée de 5 000 000 XAF pour 12 mois d'opérations, et 2 à 4 co-fondateurs recherchés pour bâtir l'agence de référence de l'agent engineering en Afrique centrale.",
             "template": "",
             "menu_order": 1
         },
         {
-            "slug": "contact",
+            "path": "contact",
             "title": "Contact",
             "excerpt": "Décrivez votre besoin en quelques lignes : nous vous répondons sur WhatsApp, en français.",
             "template": "",
             "menu_order": 2
         },
         {
-            "slug": "mentions-legales",
+            "path": "mentions-legales",
             "title": "Mentions légales",
             "excerpt": "Éditeur, hébergement, données personnelles et propriété intellectuelle du site WELOOBEAI.",
             "template": "",
             "menu_order": 3
+        },
+        {
+            "path": "en",
+            "title": "Home",
+            "excerpt": "WELOOBEAI, a Cameroonian technology agency: AI services, custom AI agents, software development and digital transformation for SMEs.",
+            "template": "page-landing",
+            "menu_order": 4
+        },
+        {
+            "path": "en/investors",
+            "title": "Investors",
+            "excerpt": "A 5,000,000 XAF raise for 12 months of operations, and 2 to 4 co-founders wanted to build the leading agent engineering agency in Central Africa.",
+            "template": "page-sections",
+            "menu_order": 5
+        },
+        {
+            "path": "en/contact",
+            "title": "Contact",
+            "excerpt": "Describe your need in a few lines: we reply on WhatsApp.",
+            "template": "page-sections",
+            "menu_order": 6
+        },
+        {
+            "path": "en/legal-notice",
+            "title": "Legal notice",
+            "excerpt": "Publisher, hosting, personal data and intellectual property of the WELOOBEAI website.",
+            "template": "page-sections",
+            "menu_order": 7
         }
     ],
     "front_page": "accueil",
@@ -37,11 +65,5 @@
         "timezone_string": "Africa/Douala",
         "WPLANG": "fr_FR",
         "blog_public": 0
-    },
-    "media": [
-        "hero-poster.jpg",
-        "hero.mp4",
-        "hero.webm",
-        "hero-mobile.mp4"
-    ]
+    }
 }

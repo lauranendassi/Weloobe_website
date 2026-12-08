@@ -238,74 +238,54 @@ html.reference-js .reference-visible g:nth-child(5) > [data-reference-bar] { tra
 	}
 }
 
-/* Couvertures vidéo (hero d'accueil et partie « page-hero ») */
-.wlb-video-hero.wp-block-cover {
-	display: block;
-	min-height: 0;
-	padding: 0;
-	background-color: var(--color-night, #0e1822);
-	color: var(--color-cream, #f3f1ec);
+/* Heros (accueil et partie « page-hero ») : fond nuit fixe et halo vert de la marque, sans vidéo. */
+.wlb-hero {
+	position: relative;
 	overflow: hidden;
-}
-
-.wlb-video-hero > .wp-block-cover__inner-container {
-	width: 100%;
-	max-width: none;
-	margin: 0;
-	color: inherit;
-}
-
-@media (max-width: 1023px) {
-	.wlb-video-hero > .wp-block-cover__background {
-		background: linear-gradient(90deg, rgba(14, 24, 34, 0.88) 0%, rgba(14, 24, 34, 0.82) 100%) !important;
-	}
-}
-
-.weloobeai-hero-toggle {
-	position: absolute;
-	right: clamp(1rem, 3vw, 2.5rem);
-	bottom: clamp(1rem, 3vw, 2rem);
-	z-index: 2;
-	display: grid;
-	width: 2.75rem;
-	height: 2.75rem;
-	place-items: center;
-	border: 1px solid rgba(243, 241, 236, 0.35);
-	border-radius: 9999px;
-	background: rgba(14, 24, 34, 0.55);
+	background-color: var(--color-night, #0e1822);
+	background-image:
+		radial-gradient(circle at 85% 30%, rgba(27, 94, 59, 0.45), transparent 40rem),
+		radial-gradient(circle at 0% 100%, rgba(212, 168, 75, 0.08), transparent 30rem);
 	color: var(--color-cream, #f3f1ec);
-	cursor: pointer;
-	backdrop-filter: blur(6px);
-	transition: background-color 200ms ease, border-color 200ms ease;
 }
 
-.weloobeai-hero-toggle[hidden] {
-	display: none;
+/* Sélecteur de langue FR / EN (en-tête) : cible tactile de 44 px, langue courante en or. */
+.wlb-lang {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px;
+	border: 1px solid rgba(243, 241, 236, 0.3);
+	border-radius: 9999px;
+	font-family: var(--font-display);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
 }
 
-.weloobeai-hero-toggle:hover {
-	border-color: var(--color-gold, #d4a84b);
-	background: rgba(14, 24, 34, 0.8);
+.wlb-lang__item {
+	display: grid;
+	min-width: 2.5rem;
+	height: 2.5rem;
+	place-items: center;
+	border-radius: 9999px;
+	color: rgba(243, 241, 236, 0.8);
+	text-decoration: none;
+	transition: background-color 200ms ease, color 200ms ease;
 }
 
-.weloobeai-hero-toggle:focus-visible {
+a.wlb-lang__item:hover {
+	background: rgba(243, 241, 236, 0.1);
+	color: var(--color-cream, #f3f1ec);
+}
+
+a.wlb-lang__item:focus-visible {
 	outline: 2px solid var(--color-gold, #d4a84b);
-	outline-offset: 3px;
+	outline-offset: 2px;
 }
 
-.weloobeai-hero-toggle svg {
-	width: 1rem;
-	height: 1rem;
-	fill: currentColor;
-}
-
-.weloobeai-hero-toggle .weloobeai-hero-toggle__play,
-.weloobeai-hero-toggle.is-paused .weloobeai-hero-toggle__pause {
-	display: none;
-}
-
-.weloobeai-hero-toggle.is-paused .weloobeai-hero-toggle__play {
-	display: block;
+.wlb-lang__item.is-current {
+	background: var(--color-gold, #d4a84b);
+	color: var(--color-night, #0e1822);
 }
 
 /* Modèle « Pleine largeur (Elementor) » : contenu sans contrainte de largeur, sous le hero de page. */
@@ -346,8 +326,8 @@ html.reference-js .reference-visible g:nth-child(5) > [data-reference-bar] { tra
 	font-weight: var(--e-global-typography-accent-font-weight, 700);
 }
 
-/* Hero de page : 60vh (50vh sur mobile), texte limité à 660 px pour un contraste AA sur la vidéo. */
-.wlb-page-hero.wp-block-cover {
+/* Hero de page : 60vh (50vh sur mobile), texte limité à 660 px pour garder des lignes lisibles. */
+.wlb-page-hero {
 	display: flex;
 	min-height: 50vh;
 	min-height: 50svh;
@@ -355,13 +335,14 @@ html.reference-js .reference-visible g:nth-child(5) > [data-reference-bar] { tra
 }
 
 @media (min-width: 768px) {
-	.wlb-page-hero.wp-block-cover {
+	.wlb-page-hero {
 		min-height: 60vh;
 		min-height: 60svh;
 	}
 }
 
 .wlb-page-hero__content {
+	width: 100%;
 	padding-top: 7rem;
 	padding-bottom: 3.5rem;
 }
@@ -429,7 +410,7 @@ html.reference-js .reference-visible g:nth-child(5) > [data-reference-bar] { tra
 	margin: 0;
 }
 
-/* Modèle « Page sans hero vidéo » : en-tête opaque, titre sur fond clair. */
+/* Modèle « Page sans hero » : en-tête opaque, titre sur fond clair. */
 .wlb-no-hero {
 	padding: 8.5rem 0 5rem;
 }
@@ -720,4 +701,54 @@ div:has(> p > .wlb-contact-missing:only-child):not(:has(> p > a:not(.wlb-contact
 
 .wp-block-post-content .wp-block-buttons:not([class*="mt-"]):not(:first-child) {
 	margin-top: 1.5rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* En-tête en blocs natifs : menu principal, bouton, texte du menu mobile */
+/* ------------------------------------------------------------------ */
+
+.wlb-main-nav ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wlb-main-nav a {
+	position: relative;
+	color: rgba(243, 241, 236, 0.85);
+	font-family: var(--font-display);
+	font-size: 15px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: color 150ms ease;
+}
+
+.wlb-main-nav a::after {
+	content: "";
+	position: absolute;
+	bottom: -0.375rem;
+	left: 0;
+	width: 0;
+	height: 2px;
+	background-color: var(--color-gold, #d4a84b);
+	transition: width 300ms ease;
+}
+
+.wlb-main-nav a:hover,
+.wlb-main-nav a[aria-current] {
+	color: var(--color-cream, #f3f1ec);
+}
+
+.wlb-main-nav a:hover::after,
+.wlb-main-nav a[aria-current]::after {
+	width: 100%;
+}
+
+.wlb-header-cta {
+	margin: 0;
+}
+
+/* Texte du menu mobile : saisi dans l'en-tête, affiché uniquement dans le panneau mobile. */
+body:not(.editor-styles-wrapper) .wlb-menu-intro {
+	display: none;
 }

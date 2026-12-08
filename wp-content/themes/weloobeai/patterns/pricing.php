@@ -5,6 +5,10 @@
  * Categories: weloobeai
  * Viewport Width: 1440
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <!-- wp:group {"tagName":"section","className":"on-light bg-cream py-20 md:py-28","anchor":"tarifs","layout":{"type":"default"},"metadata":{"name":"Section : Des tarifs pensés pour les PME"}} -->
 <section class="wp-block-group on-light bg-cream py-20 md:py-28" id="tarifs">

@@ -170,8 +170,22 @@
 			]
 		},
 		{
+			"name": "page-sections",
+			"title": "Page à sections (hero de page + contenu pleine largeur)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-landing",
+			"title": "Page d’accueil (sans hero de page)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
 			"name": "page-no-hero",
-			"title": "Page sans hero vidéo",
+			"title": "Page sans hero",
 			"postTypes": [
 				"page"
 			]
@@ -189,8 +203,18 @@
 			"area": "footer"
 		},
 		{
+			"name": "header-en",
+			"title": "En-tête (anglais)",
+			"area": "header"
+		},
+		{
+			"name": "footer-en",
+			"title": "Pied de page (anglais)",
+			"area": "footer"
+		},
+		{
 			"name": "page-hero",
-			"title": "Hero de page (vidéo)",
+			"title": "Hero de page",
 			"area": "uncategorized"
 		}
 	]
